@@ -1,0 +1,448 @@
+<title>Tiêu Điểm 아침 노트</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#FBFAF6;
+  --surface:#FFFFFF;
+  --surface-2:#F3F1EB;
+  --ink:#17222B;
+  --ink-2:#4C5A66;
+  --ink-3:#7C8892;
+  --rule:#E0DDD4;
+  --rule-strong:#C9C5B9;
+  --jade:#14654F;
+  --jade-ink:#0E4A3A;
+  --jade-soft:#E6F0EB;
+  --gold:#8A6218;
+  --gold-soft:#F4EEDF;
+  --shadow:0 1px 2px rgba(23,34,43,.06),0 8px 24px rgba(23,34,43,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F151A;
+    --surface:#151D24;
+    --surface-2:#1C262E;
+    --ink:#E9EEF2;
+    --ink-2:#A6B3BD;
+    --ink-3:#76848F;
+    --rule:#28323B;
+    --rule-strong:#3A4650;
+    --jade:#63C4A6;
+    --jade-ink:#8FD9C1;
+    --jade-soft:#13302A;
+    --gold:#D8AA5E;
+    --gold-soft:#2C2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F151A;
+  --surface:#151D24;
+  --surface-2:#1C262E;
+  --ink:#E9EEF2;
+  --ink-2:#A6B3BD;
+  --ink-3:#76848F;
+  --rule:#28323B;
+  --rule-strong:#3A4650;
+  --jade:#63C4A6;
+  --jade-ink:#8FD9C1;
+  --jade-soft:#13302A;
+  --gold:#D8AA5E;
+  --gold-soft:#2C2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans KR","Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  margin:0;
+  padding:0 20px 96px;
+}
+
+.wrap{max-width:720px;margin:0 auto}
+
+/* ---------- masthead ---------- */
+.masthead{border-top:2px solid var(--ink);padding-top:14px;margin-top:8px}
+.masthead-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;flex-wrap:wrap;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.masthead-row strong{color:var(--jade);font-weight:600}
+
+h1{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-weight:700;
+  font-size:clamp(25px,4.4vw,34px);
+  line-height:1.25;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  margin:20px 0 10px;
+  color:var(--ink);
+}
+.h1-ko{
+  font-size:clamp(15px,2.4vw,17px);
+  font-weight:400;
+  color:var(--ink-2);
+  margin:0 0 4px;
+  text-wrap:balance;
+  line-height:1.55;
+}
+.byline{
+  font-size:12.5px;color:var(--ink-3);
+  margin:14px 0 0;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* ---------- archive strip ---------- */
+.archive{
+  margin:26px 0 34px;
+  padding:16px 0 18px;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.archive-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:12px;flex-wrap:wrap;margin-bottom:12px;
+}
+.archive-label{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0;
+}
+.archive-count{font-size:12.5px;color:var(--ink-2);margin:0}
+.archive-count b{color:var(--jade);font-weight:600;font-variant-numeric:tabular-nums}
+.chips{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:thin;
+}
+.chip{
+  flex:0 0 auto;
+  display:flex;flex-direction:column;gap:2px;
+  padding:8px 13px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--ink-2);
+  text-decoration:none;
+  min-width:72px;
+  transition:border-color .15s ease,color .15s ease;
+}
+.chip:hover,.chip:focus-visible{border-color:var(--jade);color:var(--jade)}
+.chip-d{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;
+  color:inherit;
+}
+.chip-t{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.chip.is-current{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.chip.is-current .chip-t{color:var(--jade)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 46px}
+.sec-head{
+  display:flex;align-items:baseline;gap:12px;
+  margin:0 0 18px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--rule);
+}
+.sec-head h2{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:16px;font-weight:600;letter-spacing:-.01em;
+  margin:0;color:var(--ink);
+}
+.sec-head .sec-meta{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.1em;color:var(--ink-3);
+  margin-left:auto;text-transform:uppercase;
+}
+
+.vi{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:16.5px;
+  line-height:1.78;
+  color:var(--ink);
+  margin:0;
+}
+.vi + .ko{margin-top:18px}
+.ko{
+  font-size:15px;
+  line-height:1.8;
+  color:var(--ink-2);
+  margin:0;
+  padding-left:16px;
+  border-left:2px solid var(--jade-soft);
+}
+
+/* ---------- vocab ---------- */
+.study-bar{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 16px;
+}
+.toggle{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:12.5px;font-weight:500;
+  color:var(--ink-2);
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:999px;
+  padding:6px 14px;
+  cursor:pointer;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.toggle:hover,.toggle:focus-visible{border-color:var(--jade);color:var(--jade)}
+.toggle[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.study-hint{font-size:12px;color:var(--ink-3);margin:0}
+
+ol.vocab{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:1fr;gap:0;
+}
+@media (min-width:640px){
+  ol.vocab{grid-template-columns:1fr 1fr;column-gap:32px}
+}
+ol.vocab li{
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:0 10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.v-n{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;font-weight:500;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.v-w{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;
+  color:var(--ink);
+  line-height:1.4;
+}
+.v-m{
+  grid-column:2;
+  font-size:13.5px;
+  color:var(--jade);
+  line-height:1.5;
+  transition:filter .18s ease,opacity .18s ease;
+}
+body.masked .v-m,body.masked .e-m{
+  filter:blur(5px);
+  opacity:.55;
+  cursor:pointer;
+}
+body.masked .v-m:hover,body.masked .e-m:hover{filter:none;opacity:1}
+
+/* ---------- expressions ---------- */
+ol.expr{list-style:none;margin:0;padding:0}
+ol.expr li{
+  padding:12px 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:2px 10px;
+}
+.e-p{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;color:var(--ink);
+  line-height:1.45;
+}
+.e-m{grid-column:2;font-size:13.5px;color:var(--gold);line-height:1.5}
+.e-ex{
+  grid-column:2;
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:13px;font-style:italic;color:var(--ink-3);
+  line-height:1.6;margin-top:4px;
+}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:2px solid var(--ink);
+  padding-top:18px;
+  font-size:12.5px;
+  color:var(--ink-3);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+footer a{color:var(--jade);text-decoration:none;border-bottom:1px solid var(--jade-soft)}
+footer a:hover,footer a:focus-visible{border-bottom-color:var(--jade)}
+
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:3px}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <span>VnEconomy · Tiêu điểm</span>
+      <span><strong>2026.11.29</strong> · 96일째</span>
+    </div>
+    <h1>Xu thế dòng tiền: Thị trường sẽ sớm vượt qua cú sốc thuế quan mới</h1>
+    <p class="h1-ko">자금 흐름의 추세: 시장은 새로운 관세 충격을 곧 극복할 것</p>
+    <p class="byline">원문 22,488자 · 읽기 약 28분</p>
+  </header>
+
+  <nav class="archive" aria-label="지난 학습자료">
+    <div class="archive-head">
+      <p class="archive-label">지난 자료</p>
+      <p class="archive-count">지금까지 <b>96</b>장 · 단어 <b>1920</b>개 · 표현 <b>960</b>개</p>
+    </div>
+    <div class="chips">
+      <a class="chip is-current" href="2026-11-29.html" aria-current="page"><span class="chip-d">11.29</span><span class="chip-t">điều tra</span></a>
+      <a class="chip" href="2026-11-28.html"><span class="chip-d">11.28</span><span class="chip-t">xếp hạng tín nhiệm</span></a>
+      <a class="chip" href="2026-11-27.html"><span class="chip-d">11.27</span><span class="chip-t">chứng khoán</span></a>
+      <a class="chip" href="2026-11-26.html"><span class="chip-d">11.26</span><span class="chip-t">kết luận sơ bộ</span></a>
+      <a class="chip" href="2026-11-25.html"><span class="chip-d">11.25</span><span class="chip-t">khung thuế suất</span></a>
+      <a class="chip" href="2026-11-24.html"><span class="chip-d">11.24</span><span class="chip-t">hệ sinh thái</span></a>
+      <a class="chip" href="2026-11-23.html"><span class="chip-d">11.23</span><span class="chip-t">quy hoạch</span></a>
+      <a class="chip" href="2026-11-22.html"><span class="chip-d">11.22</span><span class="chip-t">quản trị</span></a>
+      <a class="chip" href="2026-11-21.html"><span class="chip-d">11.21</span><span class="chip-t">an ninh năng lượng</span></a>
+      <a class="chip" href="2026-11-20.html"><span class="chip-d">11.20</span><span class="chip-t">xuất siêu</span></a>
+    </div>
+  </nav>
+
+  <section>
+    <div class="sec-head">
+      <h2>원문 요약</h2>
+      <span class="sec-meta">Tiếng Việt</span>
+    </div>
+    <p class="vi">Ngày 25/11, USTR công bố kết luận sơ bộ điều tra Mục 301 và đề xuất mức thuế bổ sung tối đa 35% đối với hàng hóa Việt Nam, có thể giảm xuống 20% nếu đạt được Hiệp định thương mại đối ứng, công bằng và cân bằng. Thị trường chứng khoán giảm mạnh ngày 26/11 nhưng đã phản ứng tích cực và phục hồi trong phiên cuối tuần, VN-Index tăng 1,49%. Các chuyên gia cho rằng tác động trực tiếp lớn nhất sẽ rơi vào các ngành xuất khẩu như dệt may, da giày, gỗ và thủy sản, trong khi điện tử và công nghệ thông tin có thể được miễn trừ phần lớn nên tổng kim ngạch xuất khẩu ít bị ảnh hưởng. Nhiều chuyên gia kỳ vọng VN-Index sẽ giữ được vùng hỗ trợ quanh 1600 điểm nhờ kết quả đàm phán thương mại Việt - Mỹ tích cực quanh Hội nghị G20 tháng 12. Dòng tiền trở lại thị trường chứng khoán còn phụ thuộc vào việc lãi suất huy động hạ xuống mức hấp dẫn hơn trong năm 2027.</p>
+    <p class="ko">11월 25일 USTR은 301조 조사의 예비 결론을 발표하며 베트남산 제품에 최대 35%의 추가 관세를 부과하는 방안을 제시했으며, 상호적이고 공정하며 균형 잡힌 무역협정이 체결되면 20%로 낮아질 수 있다고 밝혔다. 주식시장은 11월 26일 급락했으나 주말 거래에서는 긍정적으로 반응하며 회복세를 보여 VN-Index가 1.49% 상승했다. 전문가들은 섬유·의류, 가죽신발, 목재, 수산물 등 수출 비중이 큰 업종이 가장 직접적인 영향을 받을 것이며, 전자 및 IT 업종은 대부분 면제될 가능성이 커 전체 수출액에 미치는 영향은 제한적일 것으로 평가했다. 많은 전문가들은 12월 G20 회의를 전후로 베트남-미국 무역협상이 긍정적으로 진전될 경우 VN-Index가 1600포인트 부근의 지지선을 지킬 수 있을 것으로 기대하고 있다. 주식시장으로의 자금 유입 여부는 2027년 중 예금 금리가 더 매력적인 수준으로 낮아지는지에 달려 있다.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 단어</h2>
+      <span class="sec-meta">20 · 본문 등장 순</span>
+    </div>
+    <div class="study-bar">
+      <button class="toggle" id="mask" type="button" aria-pressed="false">뜻 가리기</button>
+      <p class="study-hint">가린 뒤 단어에 손을 올리면 뜻이 보입니다.</p>
+    </div>
+    <ol class="vocab">
+      <li><span class="v-n">01</span><span class="v-w">điều tra</span><span class="v-m">조사하다</span></li>
+      <li><span class="v-n">02</span><span class="v-w">nhập khẩu</span><span class="v-m">수입</span></li>
+      <li><span class="v-n">03</span><span class="v-w">đàm phán</span><span class="v-m">협상</span></li>
+      <li><span class="v-n">04</span><span class="v-w">phục hồi</span><span class="v-m">회복하다</span></li>
+      <li><span class="v-n">05</span><span class="v-w">dòng tiền</span><span class="v-m">자금 흐름</span></li>
+      <li><span class="v-n">06</span><span class="v-w">áp lực bán</span><span class="v-m">매도 압력</span></li>
+      <li><span class="v-n">07</span><span class="v-w">xuất khẩu</span><span class="v-m">수출</span></li>
+      <li><span class="v-n">08</span><span class="v-w">dệt may</span><span class="v-m">섬유·의류</span></li>
+      <li><span class="v-n">09</span><span class="v-w">da giày</span><span class="v-m">가죽·신발</span></li>
+      <li><span class="v-n">10</span><span class="v-w">thủy sản</span><span class="v-m">수산물</span></li>
+      <li><span class="v-n">11</span><span class="v-w">định giá</span><span class="v-m">가치평가</span></li>
+      <li><span class="v-n">12</span><span class="v-w">tỷ giá</span><span class="v-m">환율</span></li>
+      <li><span class="v-n">13</span><span class="v-w">thanh khoản</span><span class="v-m">유동성</span></li>
+      <li><span class="v-n">14</span><span class="v-w">cổ phiếu</span><span class="v-m">주식</span></li>
+      <li><span class="v-n">15</span><span class="v-w">biên lợi nhuận</span><span class="v-m">이익률</span></li>
+      <li><span class="v-n">16</span><span class="v-w">khối ngoại</span><span class="v-m">외국인 투자자</span></li>
+      <li><span class="v-n">17</span><span class="v-w">mua ròng</span><span class="v-m">순매수</span></li>
+      <li><span class="v-n">18</span><span class="v-w">lạm phát</span><span class="v-m">인플레이션</span></li>
+      <li><span class="v-n">19</span><span class="v-w">bán ròng</span><span class="v-m">순매도</span></li>
+      <li><span class="v-n">20</span><span class="v-w">tăng trưởng</span><span class="v-m">성장</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 표현</h2>
+      <span class="sec-meta">10 · 본문 등장 순</span>
+    </div>
+    <ol class="expr">
+      <li>
+        <span class="v-n">01</span><span class="e-p">thuế bổ sung</span>
+        <span class="e-m">추가 관세</span>
+        <span class="e-ex">Cơ quan này đề xuất mức thuế bổ sung tối đa có thể áp dụng đối với hàng hóa nhập khẩu từ Việt Nam là 35%.</span>
+      </li>
+      <li>
+        <span class="v-n">02</span><span class="e-p">Hiệp định thương mại đối ứng, công bằng và cân bằng</span>
+        <span class="e-m">상호적이고 공정하며 균형 잡힌 무역협정</span>
+        <span class="e-ex">Mức thuế này có thể được điều chỉnh giảm xuống còn 20% nếu Việt Nam và Hoa Kỳ đạt được Hiệp định thương mại đối ứng, công bằng và cân bằng.</span>
+      </li>
+      <li>
+        <span class="v-n">03</span><span class="e-p">phản ứng tích cực</span>
+        <span class="e-m">긍정적으로 반응하다</span>
+        <span class="e-ex">Thị trường chứng khoán đã phản ứng tích cực trong phiên cuối tuần, VN-Index phục hồi 1,49%.</span>
+      </li>
+      <li>
+        <span class="v-n">04</span><span class="e-p">tâm lý phòng thủ</span>
+        <span class="e-m">방어적 심리</span>
+        <span class="e-ex">Điều ảnh hưởng lớn hơn đến thị trường là gia tăng tâm lý phòng thủ của nhà đầu tư khiến dòng tiền càng xuống thấp.</span>
+      </li>
+      <li>
+        <span class="v-n">05</span><span class="e-p">vùng hỗ trợ</span>
+        <span class="e-m">지지선·지지 구간</span>
+        <span class="e-ex">Các chuyên gia vẫn đặt kỳ vọng cao vào vùng hỗ trợ quanh 1600 điểm, tương đương với đáy tháng 3/2026 khi áp lực bán thực tế đã suy yếu.</span>
+      </li>
+      <li>
+        <span class="v-n">06</span><span class="e-p">tỷ trọng doanh thu</span>
+        <span class="e-m">매출 비중</span>
+        <span class="e-ex">các ngành xuất khẩu có tỷ trọng doanh thu từ Mỹ lớn như dệt may, da giày, gỗ và thủy sản sẽ chịu ảnh hưởng nhiều nhất.</span>
+      </li>
+      <li>
+        <span class="v-n">07</span><span class="e-p">kim ngạch xuất khẩu</span>
+        <span class="e-m">수출액</span>
+        <span class="e-ex">có thể giúp hạn chế đáng kể tác động lên tổng kim ngạch xuất khẩu.</span>
+      </li>
+      <li>
+        <span class="v-n">08</span><span class="e-p">lực cầu bắt đáy</span>
+        <span class="e-m">저점 매수세</span>
+        <span class="e-ex">cho thấy áp lực bán đã chững lại và lực cầu bắt đáy bắt đầu xuất hiện ở vùng giá thấp.</span>
+      </li>
+      <li>
+        <span class="v-n">09</span><span class="e-p">trạng thái quá bán</span>
+        <span class="e-m">과매도 상태</span>
+        <span class="e-ex">Diễn biến hồi phục này tạm thời đang mang tính chất kỹ thuật sau trạng thái quá bán mạnh do tin tức thuế quan, vùng 1670 - 1700 điểm trở thành vùng cản gần và có thể tạo áp lực cản trở đà hồi phục của VN-Index.</span>
+      </li>
+      <li>
+        <span class="v-n">10</span><span class="e-p">lãi suất thực dương</span>
+        <span class="e-m">양(플러스)의 실질금리</span>
+        <span class="e-ex">Theo tôi, hiện nay lãi suất huy động 12 tháng ở mức 8% là cân bằng, đáp ứng được lãi suất thực dương tốt cho người gửi tiết kiệm trong bối cảnh lạm phát cao.</span>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>자동 생성 · 매일 07:40</span>
+    <a href="https://vneconomy.vn/xu-the-dong-tien-thi-truong-se-som-vuot-qua-cu-soc-thue-quan-moi.htm" target="_blank" rel="noopener">VnEconomy 원문 보기 →</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('mask');
+  var KEY = 'tieudiem-mask';
+  function apply(on){
+    document.body.classList.toggle('masked', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '뜻 보이기' : '뜻 가리기';
+  }
+  var saved = false;
+  try { saved = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', function(){
+    var on = !document.body.classList.contains('masked');
+    apply(on);
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
