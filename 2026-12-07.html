@@ -1,0 +1,448 @@
+<title>Tiêu Điểm 아침 노트</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#FBFAF6;
+  --surface:#FFFFFF;
+  --surface-2:#F3F1EB;
+  --ink:#17222B;
+  --ink-2:#4C5A66;
+  --ink-3:#7C8892;
+  --rule:#E0DDD4;
+  --rule-strong:#C9C5B9;
+  --jade:#14654F;
+  --jade-ink:#0E4A3A;
+  --jade-soft:#E6F0EB;
+  --gold:#8A6218;
+  --gold-soft:#F4EEDF;
+  --shadow:0 1px 2px rgba(23,34,43,.06),0 8px 24px rgba(23,34,43,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F151A;
+    --surface:#151D24;
+    --surface-2:#1C262E;
+    --ink:#E9EEF2;
+    --ink-2:#A6B3BD;
+    --ink-3:#76848F;
+    --rule:#28323B;
+    --rule-strong:#3A4650;
+    --jade:#63C4A6;
+    --jade-ink:#8FD9C1;
+    --jade-soft:#13302A;
+    --gold:#D8AA5E;
+    --gold-soft:#2C2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F151A;
+  --surface:#151D24;
+  --surface-2:#1C262E;
+  --ink:#E9EEF2;
+  --ink-2:#A6B3BD;
+  --ink-3:#76848F;
+  --rule:#28323B;
+  --rule-strong:#3A4650;
+  --jade:#63C4A6;
+  --jade-ink:#8FD9C1;
+  --jade-soft:#13302A;
+  --gold:#D8AA5E;
+  --gold-soft:#2C2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans KR","Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  margin:0;
+  padding:0 20px 96px;
+}
+
+.wrap{max-width:720px;margin:0 auto}
+
+/* ---------- masthead ---------- */
+.masthead{border-top:2px solid var(--ink);padding-top:14px;margin-top:8px}
+.masthead-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;flex-wrap:wrap;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.masthead-row strong{color:var(--jade);font-weight:600}
+
+h1{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-weight:700;
+  font-size:clamp(25px,4.4vw,34px);
+  line-height:1.25;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  margin:20px 0 10px;
+  color:var(--ink);
+}
+.h1-ko{
+  font-size:clamp(15px,2.4vw,17px);
+  font-weight:400;
+  color:var(--ink-2);
+  margin:0 0 4px;
+  text-wrap:balance;
+  line-height:1.55;
+}
+.byline{
+  font-size:12.5px;color:var(--ink-3);
+  margin:14px 0 0;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* ---------- archive strip ---------- */
+.archive{
+  margin:26px 0 34px;
+  padding:16px 0 18px;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.archive-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:12px;flex-wrap:wrap;margin-bottom:12px;
+}
+.archive-label{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0;
+}
+.archive-count{font-size:12.5px;color:var(--ink-2);margin:0}
+.archive-count b{color:var(--jade);font-weight:600;font-variant-numeric:tabular-nums}
+.chips{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:thin;
+}
+.chip{
+  flex:0 0 auto;
+  display:flex;flex-direction:column;gap:2px;
+  padding:8px 13px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--ink-2);
+  text-decoration:none;
+  min-width:72px;
+  transition:border-color .15s ease,color .15s ease;
+}
+.chip:hover,.chip:focus-visible{border-color:var(--jade);color:var(--jade)}
+.chip-d{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;
+  color:inherit;
+}
+.chip-t{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.chip.is-current{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.chip.is-current .chip-t{color:var(--jade)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 46px}
+.sec-head{
+  display:flex;align-items:baseline;gap:12px;
+  margin:0 0 18px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--rule);
+}
+.sec-head h2{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:16px;font-weight:600;letter-spacing:-.01em;
+  margin:0;color:var(--ink);
+}
+.sec-head .sec-meta{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.1em;color:var(--ink-3);
+  margin-left:auto;text-transform:uppercase;
+}
+
+.vi{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:16.5px;
+  line-height:1.78;
+  color:var(--ink);
+  margin:0;
+}
+.vi + .ko{margin-top:18px}
+.ko{
+  font-size:15px;
+  line-height:1.8;
+  color:var(--ink-2);
+  margin:0;
+  padding-left:16px;
+  border-left:2px solid var(--jade-soft);
+}
+
+/* ---------- vocab ---------- */
+.study-bar{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 16px;
+}
+.toggle{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:12.5px;font-weight:500;
+  color:var(--ink-2);
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:999px;
+  padding:6px 14px;
+  cursor:pointer;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.toggle:hover,.toggle:focus-visible{border-color:var(--jade);color:var(--jade)}
+.toggle[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.study-hint{font-size:12px;color:var(--ink-3);margin:0}
+
+ol.vocab{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:1fr;gap:0;
+}
+@media (min-width:640px){
+  ol.vocab{grid-template-columns:1fr 1fr;column-gap:32px}
+}
+ol.vocab li{
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:0 10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.v-n{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;font-weight:500;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.v-w{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;
+  color:var(--ink);
+  line-height:1.4;
+}
+.v-m{
+  grid-column:2;
+  font-size:13.5px;
+  color:var(--jade);
+  line-height:1.5;
+  transition:filter .18s ease,opacity .18s ease;
+}
+body.masked .v-m,body.masked .e-m{
+  filter:blur(5px);
+  opacity:.55;
+  cursor:pointer;
+}
+body.masked .v-m:hover,body.masked .e-m:hover{filter:none;opacity:1}
+
+/* ---------- expressions ---------- */
+ol.expr{list-style:none;margin:0;padding:0}
+ol.expr li{
+  padding:12px 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:2px 10px;
+}
+.e-p{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;color:var(--ink);
+  line-height:1.45;
+}
+.e-m{grid-column:2;font-size:13.5px;color:var(--gold);line-height:1.5}
+.e-ex{
+  grid-column:2;
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:13px;font-style:italic;color:var(--ink-3);
+  line-height:1.6;margin-top:4px;
+}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:2px solid var(--ink);
+  padding-top:18px;
+  font-size:12.5px;
+  color:var(--ink-3);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+footer a{color:var(--jade);text-decoration:none;border-bottom:1px solid var(--jade-soft)}
+footer a:hover,footer a:focus-visible{border-bottom-color:var(--jade)}
+
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:3px}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <span>VnEconomy · Tiêu điểm</span>
+      <span><strong>2026.12.07</strong> · 104일째</span>
+    </div>
+    <h1>Luật Đầu tư (sửa đổi) năm 2026: “Mở khóa” thể chế, khơi thông dòng vốn cho tăng trưởng hai con số</h1>
+    <p class="h1-ko">2026년 투자법(개정): 제도의 &#x27;잠금 해제&#x27;, 두 자릿수 성장을 위한 자금 흐름 물꼬 트기</p>
+    <p class="byline">원문 15,776자 · 읽기 약 20분</p>
+  </header>
+
+  <nav class="archive" aria-label="지난 학습자료">
+    <div class="archive-head">
+      <p class="archive-label">지난 자료</p>
+      <p class="archive-count">지금까지 <b>104</b>장 · 단어 <b>2080</b>개 · 표현 <b>1040</b>개</p>
+    </div>
+    <div class="chips">
+      <a class="chip is-current" href="2026-12-07.html" aria-current="page"><span class="chip-d">12.07</span><span class="chip-t">biểu quyết</span></a>
+      <a class="chip" href="2026-12-06.html"><span class="chip-d">12.06</span><span class="chip-t">sơ bộ</span></a>
+      <a class="chip" href="2026-12-05.html"><span class="chip-d">12.05</span><span class="chip-t">xuất siêu</span></a>
+      <a class="chip" href="2026-12-04.html"><span class="chip-d">12.04</span><span class="chip-t">cổ phiếu</span></a>
+      <a class="chip" href="2026-12-03.html"><span class="chip-d">12.03</span><span class="chip-t">vốn đăng ký</span></a>
+      <a class="chip" href="2026-12-02.html"><span class="chip-d">12.02</span><span class="chip-t">tăng trưởng</span></a>
+      <a class="chip" href="2026-12-01.html"><span class="chip-d">12.01</span><span class="chip-t">thông qua</span></a>
+      <a class="chip" href="2026-11-30.html"><span class="chip-d">11.30</span><span class="chip-t">tự chủ</span></a>
+      <a class="chip" href="2026-11-29.html"><span class="chip-d">11.29</span><span class="chip-t">điều tra</span></a>
+      <a class="chip" href="2026-11-28.html"><span class="chip-d">11.28</span><span class="chip-t">xếp hạng tín nhiệm</span></a>
+    </div>
+  </nav>
+
+  <section>
+    <div class="sec-head">
+      <h2>원문 요약</h2>
+      <span class="sec-meta">Tiếng Việt</span>
+    </div>
+    <p class="vi">Ngày 20/11/2026, Quốc hội khóa XVI đã thông qua Luật sửa đổi, bổ sung một số điều của Luật Đầu tư với tỷ lệ tán thành cao, có hiệu lực từ 31/3/2027. Số liệu 10 tháng năm 2026 cho thấy vốn FDI đăng ký và giải ngân đều tăng mạnh, đạt mức cao nhất trong nhiều năm, trong khi doanh nghiệp trong nước cũng tăng vốn đăng ký thành lập mới. Luật mới gồm 5 trụ cột cải cách: cơ chế phản ứng nhanh nới lỏng điều kiện tiếp cận thị trường, ưu đãi vượt trội cho công nghệ chiến lược, khấu hao nhanh cho dự án xanh, xây dựng Cổng một cửa đầu tư quốc gia, và tinh gọn điều kiện kinh doanh đi kèm mở rộng kiểm soát thuốc lá điện tử. Các chuyên gia cho rằng Luật mới mới giải quyết vấn đề cấp bách, còn hiệu quả thực chất phụ thuộc vào nghị định hướng dẫn và bộ tiêu chí đánh giá chất lượng FDI.</p>
+    <p class="ko">2026년 11월 20일, 제16대 국회는 높은 찬성률로 투자법 일부 개정법률을 통과시켰으며, 이는 2027년 3월 31일부터 시행된다. 2026년 10개월간 통계에 따르면 FDI 등록액과 실행액이 모두 크게 늘어 여러 해 만에 최고치를 기록했고, 국내 기업의 신규 등록 자본금도 증가했다. 새 법은 시장 접근 조건 완화를 위한 신속 대응 메커니즘, 전략기술에 대한 특별 우대, 친환경 사업에 대한 가속 감가상각, 국가투자 원스톱 포털 구축, 그리고 전자담배 규제 확대를 동반한 영업 조건 간소화 등 5대 개혁 축으로 구성된다. 전문가들은 이번 법이 당면한 긴급 과제만 해결한 것이며, 실질적 효과는 향후 시행령과 FDI 품질 평가 기준 마련에 달려 있다고 지적한다.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 단어</h2>
+      <span class="sec-meta">20 · 본문 등장 순</span>
+    </div>
+    <div class="study-bar">
+      <button class="toggle" id="mask" type="button" aria-pressed="false">뜻 가리기</button>
+      <p class="study-hint">가린 뒤 단어에 손을 올리면 뜻이 보입니다.</p>
+    </div>
+    <ol class="vocab">
+      <li><span class="v-n">01</span><span class="v-w">biểu quyết</span><span class="v-m">표결하다</span></li>
+      <li><span class="v-n">02</span><span class="v-w">tán thành</span><span class="v-m">찬성하다</span></li>
+      <li><span class="v-n">03</span><span class="v-w">hiệu lực thi hành</span><span class="v-m">시행 효력</span></li>
+      <li><span class="v-n">04</span><span class="v-w">lộ trình</span><span class="v-m">로드맵, 일정</span></li>
+      <li><span class="v-n">05</span><span class="v-w">bệ phóng</span><span class="v-m">발판, 도약대</span></li>
+      <li><span class="v-n">06</span><span class="v-w">chế biến, chế tạo</span><span class="v-m">가공 제조</span></li>
+      <li><span class="v-n">07</span><span class="v-w">giải ngân</span><span class="v-m">자금을 집행하다</span></li>
+      <li><span class="v-n">08</span><span class="v-w">kim ngạch xuất nhập khẩu</span><span class="v-m">수출입액</span></li>
+      <li><span class="v-n">09</span><span class="v-w">tổng vốn đăng ký</span><span class="v-m">총 등록 자본</span></li>
+      <li><span class="v-n">10</span><span class="v-w">công nghệ chiến lược</span><span class="v-m">전략기술</span></li>
+      <li><span class="v-n">11</span><span class="v-w">bán dẫn</span><span class="v-m">반도체</span></li>
+      <li><span class="v-n">12</span><span class="v-w">trung tâm dữ liệu</span><span class="v-m">데이터센터</span></li>
+      <li><span class="v-n">13</span><span class="v-w">khấu hao nhanh</span><span class="v-m">가속 감가상각</span></li>
+      <li><span class="v-n">14</span><span class="v-w">hạn chế tiếp cận thị trường</span><span class="v-m">시장 접근 제한</span></li>
+      <li><span class="v-n">15</span><span class="v-w">danh mục</span><span class="v-m">목록</span></li>
+      <li><span class="v-n">16</span><span class="v-w">rút gọn</span><span class="v-m">간소화하다</span></li>
+      <li><span class="v-n">17</span><span class="v-w">trí tuệ nhân tạo</span><span class="v-m">인공지능</span></li>
+      <li><span class="v-n">18</span><span class="v-w">chuyển giao công nghệ</span><span class="v-m">기술 이전</span></li>
+      <li><span class="v-n">19</span><span class="v-w">hậu kiểm</span><span class="v-m">사후 검사</span></li>
+      <li><span class="v-n">20</span><span class="v-w">nội địa hóa</span><span class="v-m">현지화, 국산화</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 표현</h2>
+      <span class="sec-meta">10 · 본문 등장 순</span>
+    </div>
+    <ol class="expr">
+      <li>
+        <span class="v-n">01</span><span class="e-p">khơi thông tối đa các nguồn lực xã hội</span>
+        <span class="e-m">사회적 자원을 최대한 물꼬 트다</span>
+        <span class="e-ex">Giải trình trước Quốc hội, Bộ trưởng Bộ Tài chính Ngô Văn Tuấn nhấn mạnh đây là cuộc cải cách thể chế nhằm khơi thông tối đa các nguồn lực xã hội, tạo bệ phóng cho mục tiêu tăng trưởng kinh tế hai con số trong giai đoạn tới.</span>
+      </li>
+      <li>
+        <span class="v-n">02</span><span class="e-p">cơ chế “phản ứng nhanh”</span>
+        <span class="e-m">&#x27;신속 대응&#x27; 메커니즘</span>
+        <span class="e-ex">Một là, cơ chế “phản ứng nhanh” trong nới lỏng điều kiện tiếp cận thị trường.</span>
+      </li>
+      <li>
+        <span class="v-n">03</span><span class="e-p">theo trình tự, thủ tục rút gọn</span>
+        <span class="e-m">간소화된 절차·순서에 따라</span>
+        <span class="e-ex">Trường hợp các điều kiện này thuộc thẩm quyền của Quốc hội hoặc Ủy ban Thường vụ Quốc hội, Chính phủ được quyền trình ban hành hoặc sửa đổi theo trình tự, thủ tục rút gọn.</span>
+      </li>
+      <li>
+        <span class="v-n">04</span><span class="e-p">gói ưu đãi, hỗ trợ đầu tư đặc biệt và vượt trội</span>
+        <span class="e-m">특별하고 뛰어난 투자 우대·지원 패키지</span>
+        <span class="e-ex">Hai là, gói ưu đãi, hỗ trợ đầu tư đặc biệt và vượt trội cho công nghệ chiến lược.</span>
+      </li>
+      <li>
+        <span class="v-n">05</span><span class="e-p">nâng cấp khung chính sách ưu đãi theo hướng tập trung và có trọng điểm</span>
+        <span class="e-m">우대 정책 틀을 집중적·중점적 방향으로 격상시키다</span>
+        <span class="e-ex">Bộ trưởng Bộ Tài chính Ngô Văn Tuấn cho biết Luật Đầu tư sửa đổi năm 2026 đã nâng cấp khung chính sách ưu đãi theo hướng tập trung và có trọng điểm.</span>
+      </li>
+      <li>
+        <span class="v-n">06</span><span class="e-p">cơ chế hậu kiểm</span>
+        <span class="e-m">사후 검사 메커니즘</span>
+        <span class="e-ex">Đồng thời, Luật bổ sung cơ chế hậu kiểm, theo đó, nếu nhà đầu tư không thực hiện đúng các cam kết về tiến độ giải ngân hoặc chuyển giao công nghệ, cơ quan có thẩm quyền sẽ xem xét thu hồi toàn bộ khoản ưu đãi, hỗ trợ đã cấp.</span>
+      </li>
+      <li>
+        <span class="v-n">07</span><span class="e-p">áp dụng chính sách khấu hao nhanh</span>
+        <span class="e-m">가속 감가상각 정책을 적용하다</span>
+        <span class="e-ex">doanh nghiệp thực hiện các dự án đầu tư thuộc danh mục phân loại xanh sẽ được áp dụng chính sách khấu hao nhanh, với mức tối đa không quá hai lần mức khấu hao thông thường đối với tài sản cố định, bao gồm máy móc, thiết bị, dây chuyền công nghệ, phần cứng và phần mềm.</span>
+      </li>
+      <li>
+        <span class="v-n">08</span><span class="e-p">Cổng một cửa đầu tư quốc gia</span>
+        <span class="e-m">국가투자 원스톱 포털</span>
+        <span class="e-ex">Bốn là, xây dựng Cổng một cửa đầu tư quốc gia và số hóa công tác quản lý.</span>
+      </li>
+      <li>
+        <span class="v-n">09</span><span class="e-p">danh mục ngành, nghề cấm đầu tư kinh doanh</span>
+        <span class="e-m">투자·사업 금지 업종 목록</span>
+        <span class="e-ex">Ở chiều ngược lại, đối với danh mục ngành, nghề cấm đầu tư kinh doanh (Điều 6), Luật mở rộng phạm vi kiểm soát đối với các sản phẩm liên quan đến thuốc lá điện tử, thuốc lá nung nóng, bao gồm cả thiết bị và bộ phận chứa nguyên liệu mô phỏng điếu thuốc.</span>
+      </li>
+      <li>
+        <span class="v-n">10</span><span class="e-p">sớm ban hành bộ tiêu chí đánh giá chất lượng FDI</span>
+        <span class="e-m">FDI 품질 평가 기준을 조속히 마련하다</span>
+        <span class="e-ex">Cần sớm ban hành bộ tiêu chí đánh giá chất lượng FDI</span>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>자동 생성 · 매일 07:40</span>
+    <a href="https://vneconomy.vn/luat-dau-tu-sua-doi-nam-2026-mo-khoa-the-che-khoi-thong-dong-von-cho-tang-truong-hai-con-so.htm" target="_blank" rel="noopener">VnEconomy 원문 보기 →</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('mask');
+  var KEY = 'tieudiem-mask';
+  function apply(on){
+    document.body.classList.toggle('masked', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '뜻 보이기' : '뜻 가리기';
+  }
+  var saved = false;
+  try { saved = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', function(){
+    var on = !document.body.classList.contains('masked');
+    apply(on);
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
