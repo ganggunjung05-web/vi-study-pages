@@ -1,0 +1,448 @@
+<title>Tiêu Điểm 아침 노트</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#FBFAF6;
+  --surface:#FFFFFF;
+  --surface-2:#F3F1EB;
+  --ink:#17222B;
+  --ink-2:#4C5A66;
+  --ink-3:#7C8892;
+  --rule:#E0DDD4;
+  --rule-strong:#C9C5B9;
+  --jade:#14654F;
+  --jade-ink:#0E4A3A;
+  --jade-soft:#E6F0EB;
+  --gold:#8A6218;
+  --gold-soft:#F4EEDF;
+  --shadow:0 1px 2px rgba(23,34,43,.06),0 8px 24px rgba(23,34,43,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F151A;
+    --surface:#151D24;
+    --surface-2:#1C262E;
+    --ink:#E9EEF2;
+    --ink-2:#A6B3BD;
+    --ink-3:#76848F;
+    --rule:#28323B;
+    --rule-strong:#3A4650;
+    --jade:#63C4A6;
+    --jade-ink:#8FD9C1;
+    --jade-soft:#13302A;
+    --gold:#D8AA5E;
+    --gold-soft:#2C2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F151A;
+  --surface:#151D24;
+  --surface-2:#1C262E;
+  --ink:#E9EEF2;
+  --ink-2:#A6B3BD;
+  --ink-3:#76848F;
+  --rule:#28323B;
+  --rule-strong:#3A4650;
+  --jade:#63C4A6;
+  --jade-ink:#8FD9C1;
+  --jade-soft:#13302A;
+  --gold:#D8AA5E;
+  --gold-soft:#2C2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans KR","Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  margin:0;
+  padding:0 20px 96px;
+}
+
+.wrap{max-width:720px;margin:0 auto}
+
+/* ---------- masthead ---------- */
+.masthead{border-top:2px solid var(--ink);padding-top:14px;margin-top:8px}
+.masthead-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;flex-wrap:wrap;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.masthead-row strong{color:var(--jade);font-weight:600}
+
+h1{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-weight:700;
+  font-size:clamp(25px,4.4vw,34px);
+  line-height:1.25;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  margin:20px 0 10px;
+  color:var(--ink);
+}
+.h1-ko{
+  font-size:clamp(15px,2.4vw,17px);
+  font-weight:400;
+  color:var(--ink-2);
+  margin:0 0 4px;
+  text-wrap:balance;
+  line-height:1.55;
+}
+.byline{
+  font-size:12.5px;color:var(--ink-3);
+  margin:14px 0 0;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* ---------- archive strip ---------- */
+.archive{
+  margin:26px 0 34px;
+  padding:16px 0 18px;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.archive-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:12px;flex-wrap:wrap;margin-bottom:12px;
+}
+.archive-label{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0;
+}
+.archive-count{font-size:12.5px;color:var(--ink-2);margin:0}
+.archive-count b{color:var(--jade);font-weight:600;font-variant-numeric:tabular-nums}
+.chips{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:thin;
+}
+.chip{
+  flex:0 0 auto;
+  display:flex;flex-direction:column;gap:2px;
+  padding:8px 13px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--ink-2);
+  text-decoration:none;
+  min-width:72px;
+  transition:border-color .15s ease,color .15s ease;
+}
+.chip:hover,.chip:focus-visible{border-color:var(--jade);color:var(--jade)}
+.chip-d{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;
+  color:inherit;
+}
+.chip-t{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.chip.is-current{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.chip.is-current .chip-t{color:var(--jade)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 46px}
+.sec-head{
+  display:flex;align-items:baseline;gap:12px;
+  margin:0 0 18px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--rule);
+}
+.sec-head h2{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:16px;font-weight:600;letter-spacing:-.01em;
+  margin:0;color:var(--ink);
+}
+.sec-head .sec-meta{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.1em;color:var(--ink-3);
+  margin-left:auto;text-transform:uppercase;
+}
+
+.vi{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:16.5px;
+  line-height:1.78;
+  color:var(--ink);
+  margin:0;
+}
+.vi + .ko{margin-top:18px}
+.ko{
+  font-size:15px;
+  line-height:1.8;
+  color:var(--ink-2);
+  margin:0;
+  padding-left:16px;
+  border-left:2px solid var(--jade-soft);
+}
+
+/* ---------- vocab ---------- */
+.study-bar{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 16px;
+}
+.toggle{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:12.5px;font-weight:500;
+  color:var(--ink-2);
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:999px;
+  padding:6px 14px;
+  cursor:pointer;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.toggle:hover,.toggle:focus-visible{border-color:var(--jade);color:var(--jade)}
+.toggle[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.study-hint{font-size:12px;color:var(--ink-3);margin:0}
+
+ol.vocab{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:1fr;gap:0;
+}
+@media (min-width:640px){
+  ol.vocab{grid-template-columns:1fr 1fr;column-gap:32px}
+}
+ol.vocab li{
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:0 10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.v-n{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;font-weight:500;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.v-w{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;
+  color:var(--ink);
+  line-height:1.4;
+}
+.v-m{
+  grid-column:2;
+  font-size:13.5px;
+  color:var(--jade);
+  line-height:1.5;
+  transition:filter .18s ease,opacity .18s ease;
+}
+body.masked .v-m,body.masked .e-m{
+  filter:blur(5px);
+  opacity:.55;
+  cursor:pointer;
+}
+body.masked .v-m:hover,body.masked .e-m:hover{filter:none;opacity:1}
+
+/* ---------- expressions ---------- */
+ol.expr{list-style:none;margin:0;padding:0}
+ol.expr li{
+  padding:12px 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:2px 10px;
+}
+.e-p{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;color:var(--ink);
+  line-height:1.45;
+}
+.e-m{grid-column:2;font-size:13.5px;color:var(--gold);line-height:1.5}
+.e-ex{
+  grid-column:2;
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:13px;font-style:italic;color:var(--ink-3);
+  line-height:1.6;margin-top:4px;
+}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:2px solid var(--ink);
+  padding-top:18px;
+  font-size:12.5px;
+  color:var(--ink-3);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+footer a{color:var(--jade);text-decoration:none;border-bottom:1px solid var(--jade-soft)}
+footer a:hover,footer a:focus-visible{border-bottom-color:var(--jade)}
+
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:3px}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <span>VnEconomy · Tiêu điểm</span>
+      <span><strong>2026.12.10</strong> · 107일째</span>
+    </div>
+    <h1>Nâng tầm cà phê Robusta Buôn Ma Thuột bằng chất lượng và chuẩn mực quốc tế</h1>
+    <p class="h1-ko">품질과 국제 기준으로 부온마투옷 로부스타 커피의 위상을 높이다</p>
+    <p class="byline">원문 5,939자 · 읽기 약 7분</p>
+  </header>
+
+  <nav class="archive" aria-label="지난 학습자료">
+    <div class="archive-head">
+      <p class="archive-label">지난 자료</p>
+      <p class="archive-count">지금까지 <b>107</b>장 · 단어 <b>2140</b>개 · 표현 <b>1070</b>개</p>
+    </div>
+    <div class="chips">
+      <a class="chip is-current" href="2026-12-10.html" aria-current="page"><span class="chip-d">12.10</span><span class="chip-t">thương hiệu</span></a>
+      <a class="chip" href="2026-12-09.html"><span class="chip-d">12.09</span><span class="chip-t">liên kết</span></a>
+      <a class="chip" href="2026-12-08.html"><span class="chip-d">12.08</span><span class="chip-t">kinh tế vĩ mô</span></a>
+      <a class="chip" href="2026-12-07.html"><span class="chip-d">12.07</span><span class="chip-t">biểu quyết</span></a>
+      <a class="chip" href="2026-12-06.html"><span class="chip-d">12.06</span><span class="chip-t">sơ bộ</span></a>
+      <a class="chip" href="2026-12-05.html"><span class="chip-d">12.05</span><span class="chip-t">xuất siêu</span></a>
+      <a class="chip" href="2026-12-04.html"><span class="chip-d">12.04</span><span class="chip-t">cổ phiếu</span></a>
+      <a class="chip" href="2026-12-03.html"><span class="chip-d">12.03</span><span class="chip-t">vốn đăng ký</span></a>
+      <a class="chip" href="2026-12-02.html"><span class="chip-d">12.02</span><span class="chip-t">tăng trưởng</span></a>
+      <a class="chip" href="2026-12-01.html"><span class="chip-d">12.01</span><span class="chip-t">thông qua</span></a>
+    </div>
+  </nav>
+
+  <section>
+    <div class="sec-head">
+      <h2>원문 요약</h2>
+      <span class="sec-meta">Tiếng Việt</span>
+    </div>
+    <p class="vi">Ngày 10/12/2026, tại Hà Nội đã diễn ra diễn đàn về tiềm năng và phát triển thị trường cà phê Robusta Buôn Ma Thuột. Đắk Lắk có hơn 217.000 ha cà phê, kim ngạch xuất khẩu đạt hơn 1,3 tỷ USD, nhưng khoảng 90% diện tích do nông hộ nhỏ lẻ sản xuất và hạ tầng chế biến còn hạn chế. Tỉnh dự kiến tái canh hơn 17.000 ha, tập trung nâng cao năng suất, chất lượng và đáp ứng quy định EUDR. Doanh nghiệp Trung Quốc và Việt Nam chia sẻ về nhu cầu thị trường, hệ thống phân phối và kết quả tích cực của dự án VnSAT trong canh tác bền vững.</p>
+    <p class="ko">2026년 12월 10일 하노이에서 부온마투옷 로부스타 커피 시장의 잠재력과 발전에 관한 포럼이 열렸다. 닥락성은 21만7천 ha 이상의 커피 재배지를 보유하고 있으며 수출액은 13억 달러를 넘었지만, 약 90%의 면적이 소규모 농가에 의해 생산되고 가공 인프라가 부족한 상황이다. 성은 1만7천 ha 이상을 재배개선할 계획이며 생산성과 품질 향상, EU 산림파괴방지규정(EUDR) 충족에 집중할 방침이다. 중국과 베트남 기업들은 시장 수요, 유통망, 그리고 지속가능한 재배를 위한 VnSAT 프로젝트의 성과에 대해 의견을 나누었다.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 단어</h2>
+      <span class="sec-meta">20 · 본문 등장 순</span>
+    </div>
+    <div class="study-bar">
+      <button class="toggle" id="mask" type="button" aria-pressed="false">뜻 가리기</button>
+      <p class="study-hint">가린 뒤 단어에 손을 올리면 뜻이 보입니다.</p>
+    </div>
+    <ol class="vocab">
+      <li><span class="v-n">01</span><span class="v-w">thương hiệu</span><span class="v-m">브랜드</span></li>
+      <li><span class="v-n">02</span><span class="v-w">cà phê</span><span class="v-m">커피</span></li>
+      <li><span class="v-n">03</span><span class="v-w">diện tích</span><span class="v-m">면적</span></li>
+      <li><span class="v-n">04</span><span class="v-w">chỉ dẫn địa lý</span><span class="v-m">지리적 표시</span></li>
+      <li><span class="v-n">05</span><span class="v-w">nông hộ</span><span class="v-m">농가</span></li>
+      <li><span class="v-n">06</span><span class="v-w">tái canh</span><span class="v-m">재배개선(재경작)</span></li>
+      <li><span class="v-n">07</span><span class="v-w">giống</span><span class="v-m">품종</span></li>
+      <li><span class="v-n">08</span><span class="v-w">biến đổi khí hậu</span><span class="v-m">기후변화</span></li>
+      <li><span class="v-n">09</span><span class="v-w">năng suất</span><span class="v-m">생산성</span></li>
+      <li><span class="v-n">10</span><span class="v-w">vùng nguyên liệu</span><span class="v-m">원료 생산지</span></li>
+      <li><span class="v-n">11</span><span class="v-w">phá rừng</span><span class="v-m">산림파괴</span></li>
+      <li><span class="v-n">12</span><span class="v-w">nhà máy</span><span class="v-m">공장</span></li>
+      <li><span class="v-n">13</span><span class="v-w">nhập khẩu</span><span class="v-m">수입</span></li>
+      <li><span class="v-n">14</span><span class="v-w">thị hiếu</span><span class="v-m">소비 취향</span></li>
+      <li><span class="v-n">15</span><span class="v-w">truy xuất nguồn gốc</span><span class="v-m">원산지 추적</span></li>
+      <li><span class="v-n">16</span><span class="v-w">hệ thống phân phối</span><span class="v-m">유통망</span></li>
+      <li><span class="v-n">17</span><span class="v-w">trải nghiệm</span><span class="v-m">체험</span></li>
+      <li><span class="v-n">18</span><span class="v-w">tưới tiết kiệm nước</span><span class="v-m">절수 관개</span></li>
+      <li><span class="v-n">19</span><span class="v-w">vườn ươm</span><span class="v-m">묘목장</span></li>
+      <li><span class="v-n">20</span><span class="v-w">cây giống</span><span class="v-m">묘목</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 표현</h2>
+      <span class="sec-meta">10 · 본문 등장 순</span>
+    </div>
+    <ol class="expr">
+      <li>
+        <span class="v-n">01</span><span class="e-p">nâng cao chất lượng</span>
+        <span class="e-m">품질을 향상시키다</span>
+        <span class="e-ex">Trước yêu cầu cấp thiết về nâng cao chất lượng, phát triển chế biến sâu và mở rộng thị trường tiêu thụ, ngày 10/12/2026, tại Hà Nội, Báo Nông nghiệp và Môi trường phối hợp với Hội Làm vườn Việt Nam và các đơn vị liên quan đã tổ chức Diễn đàn “Giới thiệu tiềm năng, lợi thế và quảng bá thương hiệu, sản phẩm, thúc đẩy phát triển thị trường cà phê Robusta Buôn Ma Thuột”.</span>
+      </li>
+      <li>
+        <span class="v-n">02</span><span class="e-p">trụ cột trong cơ cấu kinh tế</span>
+        <span class="e-m">경제 구조의 중추</span>
+        <span class="e-ex">cà phê là sản phẩm nông nghiệp chủ lực, giữ vai trò trụ cột trong cơ cấu kinh tế và gắn với sinh kế của hàng trăm nghìn hộ dân, phần lớn là đồng bào dân tộc thiểu số.</span>
+      </li>
+      <li>
+        <span class="v-n">03</span><span class="e-p">kim ngạch xuất khẩu</span>
+        <span class="e-m">수출액</span>
+        <span class="e-ex">Kim ngạch xuất khẩu cà phê của tỉnh đạt hơn 1,3 tỷ USD, đóng góp trên 15% tổng giá trị xuất khẩu cà phê cả nước.</span>
+      </li>
+      <li>
+        <span class="v-n">04</span><span class="e-p">được bảo hộ chỉ dẫn địa lý</span>
+        <span class="e-m">지리적 표시로 보호받다</span>
+        <span class="e-ex">Thương hiệu cà phê Buôn Ma Thuột đã được bảo hộ chỉ dẫn địa lý tại 32 quốc gia và vùng lãnh thổ.</span>
+      </li>
+      <li>
+        <span class="v-n">05</span><span class="e-p">không mở rộng diện tích ồ ạt</span>
+        <span class="e-m">무분별하게 면적을 확대하지 않다</span>
+        <span class="e-ex">Đồng thời, tỉnh định hướng không mở rộng diện tích ồ ạt, nhất là tại những khu vực thiếu nước, mà tập trung nâng cao năng suất, chất lượng, đầu tư chế biến sâu, chuẩn hóa vùng nguyên liệu và đáp ứng Quy định chống phá rừng của Liên minh châu Âu (EUDR).</span>
+      </li>
+      <li>
+        <span class="v-n">06</span><span class="e-p">thiết lập hợp tác lâu dài</span>
+        <span class="e-m">장기적 협력을 구축하다</span>
+        <span class="e-ex">Đồng thời mong muốn thiết lập hợp tác lâu dài với các nhà sản xuất và doanh nghiệp thương mại Việt Nam.</span>
+      </li>
+      <li>
+        <span class="v-n">07</span><span class="e-p">coi trọng an toàn thực phẩm</span>
+        <span class="e-m">식품 안전을 중시하다</span>
+        <span class="e-ex">Tuy nhiên, người mua ngày càng coi trọng an toàn thực phẩm, chất lượng ổn định, phân hạng sản phẩm và khả năng truy xuất nguồn gốc.</span>
+      </li>
+      <li>
+        <span class="v-n">08</span><span class="e-p">điểm đến nông nghiệp</span>
+        <span class="e-m">농업 체험 명소</span>
+        <span class="e-ex">một hướng đi là phát triển các mô hình “điểm đến nông nghiệp”, nơi khách hàng không chỉ thưởng thức cà phê mà còn được tìm hiểu về vùng nguyên liệu, người sản xuất và bản sắc địa phương.</span>
+      </li>
+      <li>
+        <span class="v-n">09</span><span class="e-p">thay đổi tư duy sản xuất</span>
+        <span class="e-m">생산 방식에 대한 사고방식 변화</span>
+        <span class="e-ex">giá trị lớn nhất của VnSAT không chỉ nằm ở những con số mà còn ở sự thay đổi tư duy sản xuất của nông dân.</span>
+      </li>
+      <li>
+        <span class="v-n">10</span><span class="e-p">dựa nhiều vào kinh nghiệm</span>
+        <span class="e-m">경험에 많이 의존하다</span>
+        <span class="e-ex">Từ phương thức canh tác dựa nhiều vào kinh nghiệm, người dân từng bước chuyển sang ứng dụng khoa học kỹ thuật, tiết kiệm chi phí, nâng cao hiệu quả và bảo vệ môi trường.</span>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>자동 생성 · 매일 07:40</span>
+    <a href="https://vneconomy.vn/nang-tam-ca-phe-robusta-buon-ma-thuot-bang-chat-luong-va-chuan-muc-quoc-te.htm" target="_blank" rel="noopener">VnEconomy 원문 보기 →</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('mask');
+  var KEY = 'tieudiem-mask';
+  function apply(on){
+    document.body.classList.toggle('masked', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '뜻 보이기' : '뜻 가리기';
+  }
+  var saved = false;
+  try { saved = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', function(){
+    var on = !document.body.classList.contains('masked');
+    apply(on);
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
