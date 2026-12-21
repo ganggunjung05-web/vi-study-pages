@@ -1,0 +1,448 @@
+<title>Tiêu Điểm 아침 노트</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#FBFAF6;
+  --surface:#FFFFFF;
+  --surface-2:#F3F1EB;
+  --ink:#17222B;
+  --ink-2:#4C5A66;
+  --ink-3:#7C8892;
+  --rule:#E0DDD4;
+  --rule-strong:#C9C5B9;
+  --jade:#14654F;
+  --jade-ink:#0E4A3A;
+  --jade-soft:#E6F0EB;
+  --gold:#8A6218;
+  --gold-soft:#F4EEDF;
+  --shadow:0 1px 2px rgba(23,34,43,.06),0 8px 24px rgba(23,34,43,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F151A;
+    --surface:#151D24;
+    --surface-2:#1C262E;
+    --ink:#E9EEF2;
+    --ink-2:#A6B3BD;
+    --ink-3:#76848F;
+    --rule:#28323B;
+    --rule-strong:#3A4650;
+    --jade:#63C4A6;
+    --jade-ink:#8FD9C1;
+    --jade-soft:#13302A;
+    --gold:#D8AA5E;
+    --gold-soft:#2C2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F151A;
+  --surface:#151D24;
+  --surface-2:#1C262E;
+  --ink:#E9EEF2;
+  --ink-2:#A6B3BD;
+  --ink-3:#76848F;
+  --rule:#28323B;
+  --rule-strong:#3A4650;
+  --jade:#63C4A6;
+  --jade-ink:#8FD9C1;
+  --jade-soft:#13302A;
+  --gold:#D8AA5E;
+  --gold-soft:#2C2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans KR","Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  margin:0;
+  padding:0 20px 96px;
+}
+
+.wrap{max-width:720px;margin:0 auto}
+
+/* ---------- masthead ---------- */
+.masthead{border-top:2px solid var(--ink);padding-top:14px;margin-top:8px}
+.masthead-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;flex-wrap:wrap;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.masthead-row strong{color:var(--jade);font-weight:600}
+
+h1{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-weight:700;
+  font-size:clamp(25px,4.4vw,34px);
+  line-height:1.25;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  margin:20px 0 10px;
+  color:var(--ink);
+}
+.h1-ko{
+  font-size:clamp(15px,2.4vw,17px);
+  font-weight:400;
+  color:var(--ink-2);
+  margin:0 0 4px;
+  text-wrap:balance;
+  line-height:1.55;
+}
+.byline{
+  font-size:12.5px;color:var(--ink-3);
+  margin:14px 0 0;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* ---------- archive strip ---------- */
+.archive{
+  margin:26px 0 34px;
+  padding:16px 0 18px;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.archive-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:12px;flex-wrap:wrap;margin-bottom:12px;
+}
+.archive-label{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0;
+}
+.archive-count{font-size:12.5px;color:var(--ink-2);margin:0}
+.archive-count b{color:var(--jade);font-weight:600;font-variant-numeric:tabular-nums}
+.chips{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:thin;
+}
+.chip{
+  flex:0 0 auto;
+  display:flex;flex-direction:column;gap:2px;
+  padding:8px 13px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--ink-2);
+  text-decoration:none;
+  min-width:72px;
+  transition:border-color .15s ease,color .15s ease;
+}
+.chip:hover,.chip:focus-visible{border-color:var(--jade);color:var(--jade)}
+.chip-d{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;
+  color:inherit;
+}
+.chip-t{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.chip.is-current{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.chip.is-current .chip-t{color:var(--jade)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 46px}
+.sec-head{
+  display:flex;align-items:baseline;gap:12px;
+  margin:0 0 18px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--rule);
+}
+.sec-head h2{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:16px;font-weight:600;letter-spacing:-.01em;
+  margin:0;color:var(--ink);
+}
+.sec-head .sec-meta{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.1em;color:var(--ink-3);
+  margin-left:auto;text-transform:uppercase;
+}
+
+.vi{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:16.5px;
+  line-height:1.78;
+  color:var(--ink);
+  margin:0;
+}
+.vi + .ko{margin-top:18px}
+.ko{
+  font-size:15px;
+  line-height:1.8;
+  color:var(--ink-2);
+  margin:0;
+  padding-left:16px;
+  border-left:2px solid var(--jade-soft);
+}
+
+/* ---------- vocab ---------- */
+.study-bar{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 16px;
+}
+.toggle{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:12.5px;font-weight:500;
+  color:var(--ink-2);
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:999px;
+  padding:6px 14px;
+  cursor:pointer;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.toggle:hover,.toggle:focus-visible{border-color:var(--jade);color:var(--jade)}
+.toggle[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.study-hint{font-size:12px;color:var(--ink-3);margin:0}
+
+ol.vocab{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:1fr;gap:0;
+}
+@media (min-width:640px){
+  ol.vocab{grid-template-columns:1fr 1fr;column-gap:32px}
+}
+ol.vocab li{
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:0 10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.v-n{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;font-weight:500;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.v-w{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;
+  color:var(--ink);
+  line-height:1.4;
+}
+.v-m{
+  grid-column:2;
+  font-size:13.5px;
+  color:var(--jade);
+  line-height:1.5;
+  transition:filter .18s ease,opacity .18s ease;
+}
+body.masked .v-m,body.masked .e-m{
+  filter:blur(5px);
+  opacity:.55;
+  cursor:pointer;
+}
+body.masked .v-m:hover,body.masked .e-m:hover{filter:none;opacity:1}
+
+/* ---------- expressions ---------- */
+ol.expr{list-style:none;margin:0;padding:0}
+ol.expr li{
+  padding:12px 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:2px 10px;
+}
+.e-p{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;color:var(--ink);
+  line-height:1.45;
+}
+.e-m{grid-column:2;font-size:13.5px;color:var(--gold);line-height:1.5}
+.e-ex{
+  grid-column:2;
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:13px;font-style:italic;color:var(--ink-3);
+  line-height:1.6;margin-top:4px;
+}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:2px solid var(--ink);
+  padding-top:18px;
+  font-size:12.5px;
+  color:var(--ink-3);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+footer a{color:var(--jade);text-decoration:none;border-bottom:1px solid var(--jade-soft)}
+footer a:hover,footer a:focus-visible{border-bottom-color:var(--jade)}
+
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:3px}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <span>VnEconomy · Tiêu điểm</span>
+      <span><strong>2026.12.20</strong> · 117일째</span>
+    </div>
+    <h1>TP.Hồ Chí Minh thu ngân sách lũy kế 11 tháng đạt 830.916 tỉ đồng, tương đương 103,4% dự toán</h1>
+    <p class="h1-ko">호치민시 11개월 누적 세입 830조 9,160억 동, 예산안의 103.4% 달성</p>
+    <p class="byline">원문 2,550자 · 읽기 약 3분</p>
+  </header>
+
+  <nav class="archive" aria-label="지난 학습자료">
+    <div class="archive-head">
+      <p class="archive-label">지난 자료</p>
+      <p class="archive-count">지금까지 <b>117</b>장 · 단어 <b>2340</b>개 · 표현 <b>1170</b>개</p>
+    </div>
+    <div class="chips">
+      <a class="chip is-current" href="2026-12-20.html" aria-current="page"><span class="chip-d">12.20</span><span class="chip-t">địa chính trị</span></a>
+      <a class="chip" href="2026-12-19.html"><span class="chip-d">12.19</span><span class="chip-t">tổng kết</span></a>
+      <a class="chip" href="2026-12-18.html"><span class="chip-d">12.18</span><span class="chip-t">mất giá</span></a>
+      <a class="chip" href="2026-12-17.html"><span class="chip-d">12.17</span><span class="chip-t">chỉ số sản xuất công nghiệp</span></a>
+      <a class="chip" href="2026-12-16.html"><span class="chip-d">12.16</span><span class="chip-t">phỏng vấn</span></a>
+      <a class="chip" href="2026-12-15.html"><span class="chip-d">12.15</span><span class="chip-t">Hội nghị Thượng đỉnh</span></a>
+      <a class="chip" href="2026-12-14.html"><span class="chip-d">12.14</span><span class="chip-t">nhà thầu xây dựng</span></a>
+      <a class="chip" href="2026-12-13.html"><span class="chip-d">12.13</span><span class="chip-t">thương vụ</span></a>
+      <a class="chip" href="2026-12-12.html"><span class="chip-d">12.12</span><span class="chip-t">Kho bạc Nhà nước</span></a>
+      <a class="chip" href="2026-12-11.html"><span class="chip-d">12.11</span><span class="chip-t">chủ trì</span></a>
+    </div>
+  </nav>
+
+  <section>
+    <div class="sec-head">
+      <h2>원문 요약</h2>
+      <span class="sec-meta">Tiếng Việt</span>
+    </div>
+    <p class="vi">Thu ngân sách Nhà nước trên địa bàn TP.Hồ Chí Minh trong 11 tháng đạt 830.916 tỉ đồng, tương đương 103,4% dự toán, dù gặp nhiều thách thức từ địa chính trị toàn cầu và chính sách thuế đối ứng của Hoa Kỳ. Thu nội địa đạt 594.687 tỉ đồng và thu từ dầu thô vượt xa dự toán với 159%, trong khi thu từ xuất nhập khẩu chỉ đạt 98,1% dự toán. Kết quả này đạt được bất chấp các chính sách miễn giảm thuế dự kiến làm giảm thu ngân sách năm 2026 khoảng 112.111 tỉ đồng. Thành công này nhờ sự chỉ đạo sâu sát của lãnh đạo Thành phố, việc thu hút đầu tư vượt kế hoạch, quy hoạch được thông qua và nguồn vốn đầu tư công cao nhất cả nước. Đây là minh chứng cho nỗ lực của Thành phố và động lực cho phát triển bền vững trong tương lai.</p>
+    <p class="ko">호치민시의 11개월 국가예산 세입은 830조 9,160억 동으로 예산안의 103.4%에 달했으며, 글로벌 지정학적 도전과 미국의 상호관세 정책에도 불구하고 이뤄낸 성과이다. 국내 세입은 594조 6,870억 동이었고 원유 세입은 예산안을 159%나 초과했으나, 수출입 세입은 예산안의 98.1%에 그쳤다. 이러한 성과는 2026년 세입을 약 112조 1,110억 동 감소시킬 것으로 예상되는 세금 감면 정책에도 불구하고 달성되었다. 이번 성공은 시 지도부의 밀착 지도, 계획을 초과한 투자 유치, 승인된 도시계획, 전국 최고 수준으로 배정된 공공투자 자금 덕분이다. 이는 호치민시의 노력의 증거이자 향후 지속 가능한 발전의 원동력이다.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 단어</h2>
+      <span class="sec-meta">20 · 본문 등장 순</span>
+    </div>
+    <div class="study-bar">
+      <button class="toggle" id="mask" type="button" aria-pressed="false">뜻 가리기</button>
+      <p class="study-hint">가린 뒤 단어에 손을 올리면 뜻이 보입니다.</p>
+    </div>
+    <ol class="vocab">
+      <li><span class="v-n">01</span><span class="v-w">địa chính trị</span><span class="v-m">지정학</span></li>
+      <li><span class="v-n">02</span><span class="v-w">chuỗi cung ứng</span><span class="v-m">공급망</span></li>
+      <li><span class="v-n">03</span><span class="v-w">giá dầu</span><span class="v-m">유가</span></li>
+      <li><span class="v-n">04</span><span class="v-w">thuế đối ứng</span><span class="v-m">상호관세</span></li>
+      <li><span class="v-n">05</span><span class="v-w">thu nội địa</span><span class="v-m">국내 세입</span></li>
+      <li><span class="v-n">06</span><span class="v-w">dự toán</span><span class="v-m">예산안, 추산</span></li>
+      <li><span class="v-n">07</span><span class="v-w">dầu thô</span><span class="v-m">원유</span></li>
+      <li><span class="v-n">08</span><span class="v-w">xuất nhập khẩu</span><span class="v-m">수출입</span></li>
+      <li><span class="v-n">09</span><span class="v-w">miễn giảm thuế</span><span class="v-m">세금 감면</span></li>
+      <li><span class="v-n">10</span><span class="v-w">thuế giá trị gia tăng</span><span class="v-m">부가가치세</span></li>
+      <li><span class="v-n">11</span><span class="v-w">giảm trừ gia cảnh</span><span class="v-m">가족공제</span></li>
+      <li><span class="v-n">12</span><span class="v-w">thuế bảo vệ môi trường</span><span class="v-m">환경보호세</span></li>
+      <li><span class="v-n">13</span><span class="v-w">hộ kinh doanh</span><span class="v-m">개인사업자</span></li>
+      <li><span class="v-n">14</span><span class="v-w">chỉ đạo sâu sát</span><span class="v-m">밀착 지도</span></li>
+      <li><span class="v-n">15</span><span class="v-w">thu hút đầu tư</span><span class="v-m">투자 유치</span></li>
+      <li><span class="v-n">16</span><span class="v-w">quy hoạch</span><span class="v-m">도시계획, 계획</span></li>
+      <li><span class="v-n">17</span><span class="v-w">xúc tiến</span><span class="v-m">추진하다</span></li>
+      <li><span class="v-n">18</span><span class="v-w">hạ tầng</span><span class="v-m">인프라</span></li>
+      <li><span class="v-n">19</span><span class="v-w">cập nhật</span><span class="v-m">업데이트하다</span></li>
+      <li><span class="v-n">20</span><span class="v-w">điều chỉnh</span><span class="v-m">조정하다</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 표현</h2>
+      <span class="sec-meta">10 · 본문 등장 순</span>
+    </div>
+    <ol class="expr">
+      <li>
+        <span class="v-n">01</span><span class="e-p">vượt qua nhiều thách thức</span>
+        <span class="e-m">많은 도전을 극복하다</span>
+        <span class="e-ex">Thu ngân sách Nhà nước trên địa bàn TP.Hồ Chí Minh đã vượt qua nhiều thách thức từ tình hình địa chính trị toàn cầu, sự đứt gãy chuỗi cung ứng, giá dầu và chi phí logistics tăng cao.</span>
+      </li>
+      <li>
+        <span class="v-n">02</span><span class="e-p">duy trì ở mức cao</span>
+        <span class="e-m">높은 수준을 유지하다</span>
+        <span class="e-ex">Ngoài ra, chính sách thuế đối ứng của Hoa Kỳ đối với hàng hóa Việt Nam duy trì ở mức cao cũng ảnh hưởng đến sức khỏe tài chính của doanh nghiệp và khả năng tạo nguồn thu phát sinh.</span>
+      </li>
+      <li>
+        <span class="v-n">03</span><span class="e-p">vượt xa dự toán</span>
+        <span class="e-m">예산을 크게 초과하다</span>
+        <span class="e-ex">Thu từ dầu thô đạt 62.808 tỉ đồng, vượt xa dự toán với 159%.</span>
+      </li>
+      <li>
+        <span class="v-n">04</span><span class="e-p">kết quả thu ngân sách ấn tượng</span>
+        <span class="e-m">인상적인 세입 성과</span>
+        <span class="e-ex">TP.Hồ Chí Minh vẫn đạt được kết quả thu ngân sách ấn tượng.</span>
+      </li>
+      <li>
+        <span class="v-n">05</span><span class="e-p">cụ thể hóa quyết tâm chính trị</span>
+        <span class="e-m">정치적 의지를 구체화하다</span>
+        <span class="e-ex">Các văn bản chỉ đạo như Thông báo số 430-TB/VPTU, Chỉ thị số 45/CT-UBND và Chỉ thị số 50/CT-UBND đã cụ thể hóa quyết tâm chính trị của lãnh đạo Thành phố trong việc hoàn thành mục tiêu thu ngân sách năm 2026.</span>
+      </li>
+      <li>
+        <span class="v-n">06</span><span class="e-p">vượt kế hoạch đề ra</span>
+        <span class="e-m">수립된 계획을 초과하다</span>
+        <span class="e-ex">Một trong những giải pháp quan trọng là việc thu hút đầu tư vượt kế hoạch đề ra ngay từ tháng 10/2026, với hàng loạt dự án lớn, trọng điểm.</span>
+      </li>
+      <li>
+        <span class="v-n">07</span><span class="e-p">tạo niềm tin</span>
+        <span class="e-m">신뢰를 조성하다</span>
+        <span class="e-ex">Quy hoạch của Thành phố được thông qua đã tạo niềm tin và là cơ sở để các nhà đầu tư xúc tiến sớm các hoạt động đầu tư, sản xuất, kinh doanh.</span>
+      </li>
+      <li>
+        <span class="v-n">08</span><span class="e-p">bố trí cao nhất cả nước</span>
+        <span class="e-m">전국에서 가장 높게 배정되다</span>
+        <span class="e-ex">Nguồn vốn đầu tư công của Thành phố năm 2026 được bố trí cao nhất cả nước, là nguồn vốn quan trọng để nâng cấp hạ tầng và thu hút đầu tư.</span>
+      </li>
+      <li>
+        <span class="v-n">09</span><span class="e-p">thực hiện từ xa, từ sớm</span>
+        <span class="e-m">미리, 일찍 수행하다</span>
+        <span class="e-ex">Công tác tổ chức triển khai thực hiện các nhiệm vụ, giải pháp được giao cũng được thực hiện từ xa, từ sớm, thường xuyên cập nhật và điều chỉnh kế hoạch phù hợp với tình hình thực tế.</span>
+      </li>
+      <li>
+        <span class="v-n">10</span><span class="e-p">được thực hiện chặt chẽ</span>
+        <span class="e-m">긴밀히 수행되다</span>
+        <span class="e-ex">Công tác phối kết hợp giữa các cơ quan thu và đơn vị, địa phương được thực hiện chặt chẽ, cùng với việc ứng dụng công nghệ khoa học trong quản lý thu, đã góp phần nâng cao chất lượng công tác quản lý thu.</span>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>자동 생성 · 매일 07:40</span>
+    <a href="https://vneconomy.vn/tpho-chi-minh-thu-ngan-sach-luy-ke-11-thang-dat-830916-ti-dong-tuong-duong-1034-du-toan.htm" target="_blank" rel="noopener">VnEconomy 원문 보기 →</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('mask');
+  var KEY = 'tieudiem-mask';
+  function apply(on){
+    document.body.classList.toggle('masked', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '뜻 보이기' : '뜻 가리기';
+  }
+  var saved = false;
+  try { saved = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', function(){
+    var on = !document.body.classList.contains('masked');
+    apply(on);
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
