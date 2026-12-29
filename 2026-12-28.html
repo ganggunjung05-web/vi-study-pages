@@ -1,0 +1,448 @@
+<title>Tiêu Điểm 아침 노트</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#FBFAF6;
+  --surface:#FFFFFF;
+  --surface-2:#F3F1EB;
+  --ink:#17222B;
+  --ink-2:#4C5A66;
+  --ink-3:#7C8892;
+  --rule:#E0DDD4;
+  --rule-strong:#C9C5B9;
+  --jade:#14654F;
+  --jade-ink:#0E4A3A;
+  --jade-soft:#E6F0EB;
+  --gold:#8A6218;
+  --gold-soft:#F4EEDF;
+  --shadow:0 1px 2px rgba(23,34,43,.06),0 8px 24px rgba(23,34,43,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F151A;
+    --surface:#151D24;
+    --surface-2:#1C262E;
+    --ink:#E9EEF2;
+    --ink-2:#A6B3BD;
+    --ink-3:#76848F;
+    --rule:#28323B;
+    --rule-strong:#3A4650;
+    --jade:#63C4A6;
+    --jade-ink:#8FD9C1;
+    --jade-soft:#13302A;
+    --gold:#D8AA5E;
+    --gold-soft:#2C2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F151A;
+  --surface:#151D24;
+  --surface-2:#1C262E;
+  --ink:#E9EEF2;
+  --ink-2:#A6B3BD;
+  --ink-3:#76848F;
+  --rule:#28323B;
+  --rule-strong:#3A4650;
+  --jade:#63C4A6;
+  --jade-ink:#8FD9C1;
+  --jade-soft:#13302A;
+  --gold:#D8AA5E;
+  --gold-soft:#2C2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans KR","Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  margin:0;
+  padding:0 20px 96px;
+}
+
+.wrap{max-width:720px;margin:0 auto}
+
+/* ---------- masthead ---------- */
+.masthead{border-top:2px solid var(--ink);padding-top:14px;margin-top:8px}
+.masthead-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;flex-wrap:wrap;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.masthead-row strong{color:var(--jade);font-weight:600}
+
+h1{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-weight:700;
+  font-size:clamp(25px,4.4vw,34px);
+  line-height:1.25;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  margin:20px 0 10px;
+  color:var(--ink);
+}
+.h1-ko{
+  font-size:clamp(15px,2.4vw,17px);
+  font-weight:400;
+  color:var(--ink-2);
+  margin:0 0 4px;
+  text-wrap:balance;
+  line-height:1.55;
+}
+.byline{
+  font-size:12.5px;color:var(--ink-3);
+  margin:14px 0 0;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* ---------- archive strip ---------- */
+.archive{
+  margin:26px 0 34px;
+  padding:16px 0 18px;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.archive-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:12px;flex-wrap:wrap;margin-bottom:12px;
+}
+.archive-label{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0;
+}
+.archive-count{font-size:12.5px;color:var(--ink-2);margin:0}
+.archive-count b{color:var(--jade);font-weight:600;font-variant-numeric:tabular-nums}
+.chips{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:thin;
+}
+.chip{
+  flex:0 0 auto;
+  display:flex;flex-direction:column;gap:2px;
+  padding:8px 13px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--ink-2);
+  text-decoration:none;
+  min-width:72px;
+  transition:border-color .15s ease,color .15s ease;
+}
+.chip:hover,.chip:focus-visible{border-color:var(--jade);color:var(--jade)}
+.chip-d{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;
+  color:inherit;
+}
+.chip-t{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.chip.is-current{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.chip.is-current .chip-t{color:var(--jade)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 46px}
+.sec-head{
+  display:flex;align-items:baseline;gap:12px;
+  margin:0 0 18px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--rule);
+}
+.sec-head h2{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:16px;font-weight:600;letter-spacing:-.01em;
+  margin:0;color:var(--ink);
+}
+.sec-head .sec-meta{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.1em;color:var(--ink-3);
+  margin-left:auto;text-transform:uppercase;
+}
+
+.vi{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:16.5px;
+  line-height:1.78;
+  color:var(--ink);
+  margin:0;
+}
+.vi + .ko{margin-top:18px}
+.ko{
+  font-size:15px;
+  line-height:1.8;
+  color:var(--ink-2);
+  margin:0;
+  padding-left:16px;
+  border-left:2px solid var(--jade-soft);
+}
+
+/* ---------- vocab ---------- */
+.study-bar{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 16px;
+}
+.toggle{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:12.5px;font-weight:500;
+  color:var(--ink-2);
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:999px;
+  padding:6px 14px;
+  cursor:pointer;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.toggle:hover,.toggle:focus-visible{border-color:var(--jade);color:var(--jade)}
+.toggle[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.study-hint{font-size:12px;color:var(--ink-3);margin:0}
+
+ol.vocab{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:1fr;gap:0;
+}
+@media (min-width:640px){
+  ol.vocab{grid-template-columns:1fr 1fr;column-gap:32px}
+}
+ol.vocab li{
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:0 10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.v-n{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;font-weight:500;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.v-w{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;
+  color:var(--ink);
+  line-height:1.4;
+}
+.v-m{
+  grid-column:2;
+  font-size:13.5px;
+  color:var(--jade);
+  line-height:1.5;
+  transition:filter .18s ease,opacity .18s ease;
+}
+body.masked .v-m,body.masked .e-m{
+  filter:blur(5px);
+  opacity:.55;
+  cursor:pointer;
+}
+body.masked .v-m:hover,body.masked .e-m:hover{filter:none;opacity:1}
+
+/* ---------- expressions ---------- */
+ol.expr{list-style:none;margin:0;padding:0}
+ol.expr li{
+  padding:12px 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:2px 10px;
+}
+.e-p{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;color:var(--ink);
+  line-height:1.45;
+}
+.e-m{grid-column:2;font-size:13.5px;color:var(--gold);line-height:1.5}
+.e-ex{
+  grid-column:2;
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:13px;font-style:italic;color:var(--ink-3);
+  line-height:1.6;margin-top:4px;
+}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:2px solid var(--ink);
+  padding-top:18px;
+  font-size:12.5px;
+  color:var(--ink-3);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+footer a{color:var(--jade);text-decoration:none;border-bottom:1px solid var(--jade-soft)}
+footer a:hover,footer a:focus-visible{border-bottom-color:var(--jade)}
+
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:3px}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <span>VnEconomy · Tiêu điểm</span>
+      <span><strong>2026.12.28</strong> · 125일째</span>
+    </div>
+    <h1>Sắp sửa đổi quy định can thiệp thị trường bằng ngoại tệ</h1>
+    <p class="h1-ko">외화를 이용한 시장 개입 규정 조만간 개정 예정</p>
+    <p class="byline">원문 7,870자 · 읽기 약 10분</p>
+  </header>
+
+  <nav class="archive" aria-label="지난 학습자료">
+    <div class="archive-head">
+      <p class="archive-label">지난 자료</p>
+      <p class="archive-count">지금까지 <b>125</b>장 · 단어 <b>2500</b>개 · 표현 <b>1250</b>개</p>
+    </div>
+    <div class="chips">
+      <a class="chip is-current" href="2026-12-28.html" aria-current="page"><span class="chip-d">12.28</span><span class="chip-t">dự thảo</span></a>
+      <a class="chip" href="2026-12-27.html"><span class="chip-d">12.27</span><span class="chip-t">hội nhập quốc tế</span></a>
+      <a class="chip" href="2026-12-26.html"><span class="chip-d">12.26</span><span class="chip-t">thủy sản</span></a>
+      <a class="chip" href="2026-12-25.html"><span class="chip-d">12.25</span><span class="chip-t">tăng trưởng</span></a>
+      <a class="chip" href="2026-12-24.html"><span class="chip-d">12.24</span><span class="chip-t">đóng cửa</span></a>
+      <a class="chip" href="2026-12-23.html"><span class="chip-d">12.23</span><span class="chip-t">xuất xứ hàng hóa</span></a>
+      <a class="chip" href="2026-12-22.html"><span class="chip-d">12.22</span><span class="chip-t">phương án</span></a>
+      <a class="chip" href="2026-12-21.html"><span class="chip-d">12.21</span><span class="chip-t">đất đai</span></a>
+      <a class="chip" href="2026-12-20.html"><span class="chip-d">12.20</span><span class="chip-t">địa chính trị</span></a>
+      <a class="chip" href="2026-12-19.html"><span class="chip-d">12.19</span><span class="chip-t">tổng kết</span></a>
+    </div>
+  </nav>
+
+  <section>
+    <div class="sec-head">
+      <h2>원문 요약</h2>
+      <span class="sec-meta">Tiếng Việt</span>
+    </div>
+    <p class="vi">Dự thảo thông tư quy định hạn mức Quỹ bình ổn tỷ giá được xây dựng dựa trên quy mô dự trữ ngoại hối, cán cân thanh toán quốc tế và tình hình can thiệp ngoại hối. Dự thảo giữ nguyên các hình thức can thiệp thị trường trong nước bằng ngoại tệ và vàng đã quy định tại Thông tư số 01/2014/TT-NHNN, đồng thời bổ sung quy định về trình tự xây dựng phương án can thiệp. Dự thảo cũng sửa đổi phương pháp xác định tỷ giá, giá vàng để quy đổi sang USD phục vụ thống kê và công bố số liệu dự trữ ngoại hối. Một số quy định cũ như cơ sở xây dựng phương án can thiệp và tổ chức sản xuất vàng miếng được bãi bỏ để phù hợp với các văn bản pháp luật liên quan khác.</p>
+    <p class="ko">환율안정기금 한도에 관한 통조 초안은 공식 외환보유고 규모, 전년도 및 차기년도 국제수지 상황, 외환 순개입 상황을 기초로 작성된다. 초안은 2014년 제01호 통조에 규정된 외화 및 금을 이용한 국내시장 개입 방식을 그대로 유지하면서, 개입 방안 수립 절차에 관한 규정을 추가한다. 또한 초안은 외환보유고 통계·관리·공시를 위해 각종 외화 및 금을 미화(USD)로 환산하는 환율·금값 산정 방법을 개정한다. 개입 방안 수립 근거 및 금괴 생산 조직에 관한 기존 규정 등 일부 조항은 다른 관련 법령에 부합하도록 삭제되었다.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 단어</h2>
+      <span class="sec-meta">20 · 본문 등장 순</span>
+    </div>
+    <div class="study-bar">
+      <button class="toggle" id="mask" type="button" aria-pressed="false">뜻 가리기</button>
+      <p class="study-hint">가린 뒤 단어에 손을 올리면 뜻이 보입니다.</p>
+    </div>
+    <ol class="vocab">
+      <li><span class="v-n">01</span><span class="v-w">dự thảo</span><span class="v-m">초안</span></li>
+      <li><span class="v-n">02</span><span class="v-w">hạn mức</span><span class="v-m">한도</span></li>
+      <li><span class="v-n">03</span><span class="v-w">Quỹ bình ổn tỷ giá</span><span class="v-m">환율안정기금</span></li>
+      <li><span class="v-n">04</span><span class="v-w">dự trữ ngoại hối</span><span class="v-m">외환보유고</span></li>
+      <li><span class="v-n">05</span><span class="v-w">cán cân thanh toán quốc tế</span><span class="v-m">국제수지</span></li>
+      <li><span class="v-n">06</span><span class="v-w">Cục Quản lý ngoại hối</span><span class="v-m">외환관리국</span></li>
+      <li><span class="v-n">07</span><span class="v-w">Vụ Chính sách tiền tệ</span><span class="v-m">통화정책국</span></li>
+      <li><span class="v-n">08</span><span class="v-w">Thống đốc</span><span class="v-m">(중앙은행) 총재</span></li>
+      <li><span class="v-n">09</span><span class="v-w">ngoại tệ</span><span class="v-m">외화</span></li>
+      <li><span class="v-n">10</span><span class="v-w">giao ngay</span><span class="v-m">현물(거래)</span></li>
+      <li><span class="v-n">11</span><span class="v-w">kỳ hạn</span><span class="v-m">선물(기한부)</span></li>
+      <li><span class="v-n">12</span><span class="v-w">quyền chọn</span><span class="v-m">옵션</span></li>
+      <li><span class="v-n">13</span><span class="v-w">hoán đổi</span><span class="v-m">스왑</span></li>
+      <li><span class="v-n">14</span><span class="v-w">tổ chức tín dụng</span><span class="v-m">신용기관</span></li>
+      <li><span class="v-n">15</span><span class="v-w">rút tiền hàng loạt</span><span class="v-m">대규모 인출(뱅크런)</span></li>
+      <li><span class="v-n">16</span><span class="v-w">vàng miếng</span><span class="v-m">금괴</span></li>
+      <li><span class="v-n">17</span><span class="v-w">quy đổi</span><span class="v-m">환산</span></li>
+      <li><span class="v-n">18</span><span class="v-w">làm tròn</span><span class="v-m">반올림</span></li>
+      <li><span class="v-n">19</span><span class="v-w">giá chào mua</span><span class="v-m">매수호가</span></li>
+      <li><span class="v-n">20</span><span class="v-w">tỷ giá trung tâm</span><span class="v-m">기준환율</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 표현</h2>
+      <span class="sec-meta">10 · 본문 등장 순</span>
+    </div>
+    <ol class="expr">
+      <li>
+        <span class="v-n">01</span><span class="e-p">chủ trì, phối hợp với</span>
+        <span class="e-m">주관하고 협력하다</span>
+        <span class="e-ex">Cục Quản lý ngoại hối chủ trì, phối hợp với Vụ Chính sách tiền tệ và Vụ Dự báo, thống kê xây dựng hạn mức của Quỹ cho giai đoạn tiếp theo, báo cáo Thống đốc Ngân hàng Nhà nước trình Thủ tướng Chính phủ phê duyệt.</span>
+      </li>
+      <li>
+        <span class="v-n">02</span><span class="e-p">nhằm phù hợp với</span>
+        <span class="e-m">~에 부합하기 위해</span>
+        <span class="e-ex">việc sửa đổi nhằm phù hợp với nội dung tại Dự thảo Nghị định sửa đổi, bổ sung Nghị định số 50/2014/NĐ-CP về quản lý dự trữ ngoại hối nhà nước.</span>
+      </li>
+      <li>
+        <span class="v-n">03</span><span class="e-p">khi cần thiết</span>
+        <span class="e-m">필요시</span>
+        <span class="e-ex">hạn mức Quỹ bình ổn tỷ giá và quản lý thị trường vàng được điều chỉnh khi cần thiết, không theo định kỳ.</span>
+      </li>
+      <li>
+        <span class="v-n">04</span><span class="e-p">can thiệp thị trường trong nước bằng ngoại tệ</span>
+        <span class="e-m">외화로 국내시장에 개입하다</span>
+        <span class="e-ex">dự thảo giữ nguyên các hình thức can thiệp thị trường trong nước bằng ngoại tệ đã được quy định tại Thông tư số 01/2014/TT-NHNN.</span>
+      </li>
+      <li>
+        <span class="v-n">05</span><span class="e-p">mua, bán ngoại tệ giao ngay</span>
+        <span class="e-m">외화 현물 매매</span>
+        <span class="e-ex">Ngân hàng Nhà nước thực hiện can thiệp thị trường trong nước bằng ngoại tệ thông qua các hình thức: mua, bán ngoại tệ với đồng Việt Nam dưới hình thức mua, bán ngoại tệ giao ngay; mua, bán ngoại tệ kỳ hạn; mua, bán quyền chọn mua, quyền chọn bán ngoại tệ hoặc các hình thức mua, bán khác do Thống đốc quyết định; hoán đổi ngoại tệ với đồng Việt Nam; các hình thức can thiệp khác được Thủ tướng Chính phủ phê duyệt.</span>
+      </li>
+      <li>
+        <span class="v-n">06</span><span class="e-p">bỏ quy định</span>
+        <span class="e-m">규정을 삭제하다</span>
+        <span class="e-ex">dự thảo bỏ quy định về cơ sở xây dựng phương án can thiệp thị trường trong nước tại khoản 5 Điều 15 Thông tư số 01/2014/TT-NHNN.</span>
+      </li>
+      <li>
+        <span class="v-n">07</span><span class="e-p">trình Thống đốc phê duyệt</span>
+        <span class="e-m">총재에게 제출하여 승인받다</span>
+        <span class="e-ex">xây dựng và trình Trưởng Ban điều hành thông qua để trình Thống đốc phê duyệt phương án mua, bán vàng miếng can thiệp thị trường vàng trong từng thời kỳ.</span>
+      </li>
+      <li>
+        <span class="v-n">08</span><span class="e-p">trong vòng một giờ</span>
+        <span class="e-m">1시간 이내</span>
+        <span class="e-ex">Điều 22 Dự thảo tiếp tục duy trì quy định về thời hạn thực hiện một số giao dịch mua, bán vàng đối ứng trong vòng một giờ kể từ thời điểm kết thúc thời hạn xác nhận giao dịch mua, bán vàng miếng giữa Ngân hàng Nhà nước với tổ chức tín dụng, doanh nghiệp.</span>
+      </li>
+      <li>
+        <span class="v-n">09</span><span class="e-p">quy đổi theo đơn vị đo lường tiêu chuẩn</span>
+        <span class="e-m">표준 측정단위로 환산하다</span>
+        <span class="e-ex">sau khi quy đổi theo đơn vị đo lường tiêu chuẩn trên thị trường vàng quốc tế, vẫn là 1 kg.</span>
+      </li>
+      <li>
+        <span class="v-n">10</span><span class="e-p">không còn quy định</span>
+        <span class="e-m">더 이상 규정하지 않다</span>
+        <span class="e-ex">dự thảo không còn quy định về tổ chức sản xuất vàng miếng tại Điều 20 Thông tư số 01/2014/TT-NHNN.</span>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>자동 생성 · 매일 07:40</span>
+    <a href="https://vneconomy.vn/sap-sua-doi-quy-dinh-can-thiep-thi-truong-bang-ngoai-te.htm" target="_blank" rel="noopener">VnEconomy 원문 보기 →</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('mask');
+  var KEY = 'tieudiem-mask';
+  function apply(on){
+    document.body.classList.toggle('masked', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '뜻 보이기' : '뜻 가리기';
+  }
+  var saved = false;
+  try { saved = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', function(){
+    var on = !document.body.classList.contains('masked');
+    apply(on);
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
