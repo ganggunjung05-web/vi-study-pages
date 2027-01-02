@@ -1,0 +1,448 @@
+<title>Tiêu Điểm 아침 노트</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#FBFAF6;
+  --surface:#FFFFFF;
+  --surface-2:#F3F1EB;
+  --ink:#17222B;
+  --ink-2:#4C5A66;
+  --ink-3:#7C8892;
+  --rule:#E0DDD4;
+  --rule-strong:#C9C5B9;
+  --jade:#14654F;
+  --jade-ink:#0E4A3A;
+  --jade-soft:#E6F0EB;
+  --gold:#8A6218;
+  --gold-soft:#F4EEDF;
+  --shadow:0 1px 2px rgba(23,34,43,.06),0 8px 24px rgba(23,34,43,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F151A;
+    --surface:#151D24;
+    --surface-2:#1C262E;
+    --ink:#E9EEF2;
+    --ink-2:#A6B3BD;
+    --ink-3:#76848F;
+    --rule:#28323B;
+    --rule-strong:#3A4650;
+    --jade:#63C4A6;
+    --jade-ink:#8FD9C1;
+    --jade-soft:#13302A;
+    --gold:#D8AA5E;
+    --gold-soft:#2C2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F151A;
+  --surface:#151D24;
+  --surface-2:#1C262E;
+  --ink:#E9EEF2;
+  --ink-2:#A6B3BD;
+  --ink-3:#76848F;
+  --rule:#28323B;
+  --rule-strong:#3A4650;
+  --jade:#63C4A6;
+  --jade-ink:#8FD9C1;
+  --jade-soft:#13302A;
+  --gold:#D8AA5E;
+  --gold-soft:#2C2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans KR","Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  margin:0;
+  padding:0 20px 96px;
+}
+
+.wrap{max-width:720px;margin:0 auto}
+
+/* ---------- masthead ---------- */
+.masthead{border-top:2px solid var(--ink);padding-top:14px;margin-top:8px}
+.masthead-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;flex-wrap:wrap;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.masthead-row strong{color:var(--jade);font-weight:600}
+
+h1{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-weight:700;
+  font-size:clamp(25px,4.4vw,34px);
+  line-height:1.25;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  margin:20px 0 10px;
+  color:var(--ink);
+}
+.h1-ko{
+  font-size:clamp(15px,2.4vw,17px);
+  font-weight:400;
+  color:var(--ink-2);
+  margin:0 0 4px;
+  text-wrap:balance;
+  line-height:1.55;
+}
+.byline{
+  font-size:12.5px;color:var(--ink-3);
+  margin:14px 0 0;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* ---------- archive strip ---------- */
+.archive{
+  margin:26px 0 34px;
+  padding:16px 0 18px;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.archive-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:12px;flex-wrap:wrap;margin-bottom:12px;
+}
+.archive-label{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0;
+}
+.archive-count{font-size:12.5px;color:var(--ink-2);margin:0}
+.archive-count b{color:var(--jade);font-weight:600;font-variant-numeric:tabular-nums}
+.chips{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:thin;
+}
+.chip{
+  flex:0 0 auto;
+  display:flex;flex-direction:column;gap:2px;
+  padding:8px 13px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--ink-2);
+  text-decoration:none;
+  min-width:72px;
+  transition:border-color .15s ease,color .15s ease;
+}
+.chip:hover,.chip:focus-visible{border-color:var(--jade);color:var(--jade)}
+.chip-d{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;
+  color:inherit;
+}
+.chip-t{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.chip.is-current{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.chip.is-current .chip-t{color:var(--jade)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 46px}
+.sec-head{
+  display:flex;align-items:baseline;gap:12px;
+  margin:0 0 18px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--rule);
+}
+.sec-head h2{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:16px;font-weight:600;letter-spacing:-.01em;
+  margin:0;color:var(--ink);
+}
+.sec-head .sec-meta{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.1em;color:var(--ink-3);
+  margin-left:auto;text-transform:uppercase;
+}
+
+.vi{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:16.5px;
+  line-height:1.78;
+  color:var(--ink);
+  margin:0;
+}
+.vi + .ko{margin-top:18px}
+.ko{
+  font-size:15px;
+  line-height:1.8;
+  color:var(--ink-2);
+  margin:0;
+  padding-left:16px;
+  border-left:2px solid var(--jade-soft);
+}
+
+/* ---------- vocab ---------- */
+.study-bar{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 16px;
+}
+.toggle{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-size:12.5px;font-weight:500;
+  color:var(--ink-2);
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:999px;
+  padding:6px 14px;
+  cursor:pointer;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.toggle:hover,.toggle:focus-visible{border-color:var(--jade);color:var(--jade)}
+.toggle[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.study-hint{font-size:12px;color:var(--ink-3);margin:0}
+
+ol.vocab{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:1fr;gap:0;
+}
+@media (min-width:640px){
+  ol.vocab{grid-template-columns:1fr 1fr;column-gap:32px}
+}
+ol.vocab li{
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:0 10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.v-n{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;font-weight:500;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.v-w{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;
+  color:var(--ink);
+  line-height:1.4;
+}
+.v-m{
+  grid-column:2;
+  font-size:13.5px;
+  color:var(--jade);
+  line-height:1.5;
+  transition:filter .18s ease,opacity .18s ease;
+}
+body.masked .v-m,body.masked .e-m{
+  filter:blur(5px);
+  opacity:.55;
+  cursor:pointer;
+}
+body.masked .v-m:hover,body.masked .e-m:hover{filter:none;opacity:1}
+
+/* ---------- expressions ---------- */
+ol.expr{list-style:none;margin:0;padding:0}
+ol.expr li{
+  padding:12px 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:2px 10px;
+}
+.e-p{
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15.5px;font-weight:600;color:var(--ink);
+  line-height:1.45;
+}
+.e-m{grid-column:2;font-size:13.5px;color:var(--gold);line-height:1.5}
+.e-ex{
+  grid-column:2;
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:13px;font-style:italic;color:var(--ink-3);
+  line-height:1.6;margin-top:4px;
+}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:2px solid var(--ink);
+  padding-top:18px;
+  font-size:12.5px;
+  color:var(--ink-3);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+footer a{color:var(--jade);text-decoration:none;border-bottom:1px solid var(--jade-soft)}
+footer a:hover,footer a:focus-visible{border-bottom-color:var(--jade)}
+
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:3px}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <span>VnEconomy · Tiêu điểm</span>
+      <span><strong>2027.01.01</strong> · 129일째</span>
+    </div>
+    <h1>Nội lực Việt Nam trong năm tăng tốc 2027</h1>
+    <p class="h1-ko">2027년 도약의 해 베트남의 내부 역량</p>
+    <p class="byline">원문 11,356자 · 읽기 약 14분</p>
+  </header>
+
+  <nav class="archive" aria-label="지난 학습자료">
+    <div class="archive-head">
+      <p class="archive-label">지난 자료</p>
+      <p class="archive-count">지금까지 <b>129</b>장 · 단어 <b>2580</b>개 · 표현 <b>1290</b>개</p>
+    </div>
+    <div class="chips">
+      <a class="chip is-current" href="2027-01-01.html" aria-current="page"><span class="chip-d">01.01</span><span class="chip-t">độc lập</span></a>
+      <a class="chip" href="2026-12-31.html"><span class="chip-d">12.31</span><span class="chip-t">vận tải đa phương thức</span></a>
+      <a class="chip" href="2026-12-30.html"><span class="chip-d">12.30</span><span class="chip-t">tổng kết</span></a>
+      <a class="chip" href="2026-12-29.html"><span class="chip-d">12.29</span><span class="chip-t">tăng trưởng</span></a>
+      <a class="chip" href="2026-12-28.html"><span class="chip-d">12.28</span><span class="chip-t">dự thảo</span></a>
+      <a class="chip" href="2026-12-27.html"><span class="chip-d">12.27</span><span class="chip-t">hội nhập quốc tế</span></a>
+      <a class="chip" href="2026-12-26.html"><span class="chip-d">12.26</span><span class="chip-t">thủy sản</span></a>
+      <a class="chip" href="2026-12-25.html"><span class="chip-d">12.25</span><span class="chip-t">tăng trưởng</span></a>
+      <a class="chip" href="2026-12-24.html"><span class="chip-d">12.24</span><span class="chip-t">đóng cửa</span></a>
+      <a class="chip" href="2026-12-23.html"><span class="chip-d">12.23</span><span class="chip-t">xuất xứ hàng hóa</span></a>
+    </div>
+  </nav>
+
+  <section>
+    <div class="sec-head">
+      <h2>원문 요약</h2>
+      <span class="sec-meta">Tiếng Việt</span>
+    </div>
+    <p class="vi">Bài viết bàn về tầm nhìn phát triển đất nước từ năm 2027 đến 2045, gắn với mục tiêu trở thành nước phát triển, thu nhập cao. Tác giả nhấn mạnh việc bồi dưỡng sức dân qua giáo dục, y tế và tôn trọng quyền làm chủ của Nhân dân. Năm 2027, Việt Nam phấn đấu tăng năng suất lao động và chuyển đổi mô hình tăng trưởng dựa vào tri thức, công nghệ. Bài viết cũng đề cập vai trò của kinh tế tư nhân, độc lập tự chủ và đối ngoại trong việc xây dựng nội lực quốc gia. Cuối cùng, tác giả kêu gọi cán bộ, đảng viên dám khởi sự những việc có lợi lâu dài cho các thế hệ mai sau.</p>
+    <p class="ko">이 기사는 2027년부터 2045년까지 국가 발전 비전을 다루며, 고소득 선진국이 되겠다는 목표와 연결된다. 저자는 교육, 보건을 통한 국민 역량 배양과 국민의 주인의식 존중을 강조한다. 2027년 베트남은 노동생산성을 높이고 지식과 기술에 기반한 성장 모델로 전환하고자 한다. 기사는 또한 민간경제의 역할, 자주독립, 그리고 국가 내부 역량을 키우는 외교의 역할을 언급한다. 마지막으로 저자는 간부와 당원들이 미래 세대를 위해 장기적으로 이로운 일을 과감히 시작할 것을 촉구한다.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 단어</h2>
+      <span class="sec-meta">20 · 본문 등장 순</span>
+    </div>
+    <div class="study-bar">
+      <button class="toggle" id="mask" type="button" aria-pressed="false">뜻 가리기</button>
+      <p class="study-hint">가린 뒤 단어에 손을 올리면 뜻이 보입니다.</p>
+    </div>
+    <ol class="vocab">
+      <li><span class="v-n">01</span><span class="v-w">độc lập</span><span class="v-m">독립</span></li>
+      <li><span class="v-n">02</span><span class="v-w">tăng trưởng</span><span class="v-m">성장</span></li>
+      <li><span class="v-n">03</span><span class="v-w">quyết sách</span><span class="v-m">중대한 정책 결정</span></li>
+      <li><span class="v-n">04</span><span class="v-w">vướng mắc</span><span class="v-m">장애, 애로사항</span></li>
+      <li><span class="v-n">05</span><span class="v-w">hạ tầng chiến lược</span><span class="v-m">전략 인프라</span></li>
+      <li><span class="v-n">06</span><span class="v-w">sức mua</span><span class="v-m">구매력</span></li>
+      <li><span class="v-n">07</span><span class="v-w">khoán</span><span class="v-m">청부제, 할당제</span></li>
+      <li><span class="v-n">08</span><span class="v-w">sáng kiến</span><span class="v-m">아이디어, 제안</span></li>
+      <li><span class="v-n">09</span><span class="v-w">tự trọng</span><span class="v-m">자존심</span></li>
+      <li><span class="v-n">10</span><span class="v-w">giám sát</span><span class="v-m">감독, 감시</span></li>
+      <li><span class="v-n">11</span><span class="v-w">chỉnh đốn</span><span class="v-m">정돈, 정비</span></li>
+      <li><span class="v-n">12</span><span class="v-w">đơn vị hành chính</span><span class="v-m">행정 단위</span></li>
+      <li><span class="v-n">13</span><span class="v-w">năng suất lao động</span><span class="v-m">노동생산성</span></li>
+      <li><span class="v-n">14</span><span class="v-w">cống hiến</span><span class="v-m">공헌, 기여</span></li>
+      <li><span class="v-n">15</span><span class="v-w">thương hiệu</span><span class="v-m">브랜드</span></li>
+      <li><span class="v-n">16</span><span class="v-w">đại đoàn kết</span><span class="v-m">대단결</span></li>
+      <li><span class="v-n">17</span><span class="v-w">an ninh lương thực</span><span class="v-m">식량 안보</span></li>
+      <li><span class="v-n">18</span><span class="v-w">thương binh</span><span class="v-m">상이군인</span></li>
+      <li><span class="v-n">19</span><span class="v-w">liệt sĩ</span><span class="v-m">열사, 전사자</span></li>
+      <li><span class="v-n">20</span><span class="v-w">tri ân</span><span class="v-m">은혜에 보답하다</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>오늘의 표현</h2>
+      <span class="sec-meta">10 · 본문 등장 순</span>
+    </div>
+    <ol class="expr">
+      <li>
+        <span class="v-n">01</span><span class="e-p">chào đời</span>
+        <span class="e-m">태어나다</span>
+        <span class="e-ex">Ngày đầu năm mới, tôi nghĩ đến những cháu bé chào đời trong năm 2027.</span>
+      </li>
+      <li>
+        <span class="v-n">02</span><span class="e-p">giữ được đà tăng trưởng</span>
+        <span class="e-m">성장세를 유지하다</span>
+        <span class="e-ex">Năm 2026, kinh tế nước ta giữ được đà tăng trưởng giữa nhiều biến động của thế giới.</span>
+      </li>
+      <li>
+        <span class="v-n">03</span><span class="e-p">bắt tay ngay vào</span>
+        <span class="e-m">바로 착수하다</span>
+        <span class="e-ex">Tăng tốc cũng là bắt tay ngay vào những việc cần nhiều năm mới có kết quả.</span>
+      </li>
+      <li>
+        <span class="v-n">04</span><span class="e-p">các cân đối lớn</span>
+        <span class="e-m">주요 경제 균형</span>
+        <span class="e-ex">Cả nước phấn đấu mức tăng trưởng GDP từ 10% trở lên trong nhiều năm tới, đồng thời giữ vững ổn định kinh tế vĩ mô, kiểm soát lạm phát và bảo đảm các cân đối lớn.</span>
+      </li>
+      <li>
+        <span class="v-n">05</span><span class="e-p">không ai bị bỏ lại phía sau</span>
+        <span class="e-m">아무도 뒤처지지 않다</span>
+        <span class="e-ex">Bồi dưỡng sức dân trước hết là chăm lo cho mỗi người được học hành, được bảo vệ sức khỏe, không ai bị bỏ lại phia sau.</span>
+      </li>
+      <li>
+        <span class="v-n">06</span><span class="e-p">quyền làm chủ của Nhân dân</span>
+        <span class="e-m">국민의 주인 권리</span>
+        <span class="e-ex">Muốn phát huy sức dân, phải tôn trọng quyền làm chủ của Nhân dân.</span>
+      </li>
+      <li>
+        <span class="v-n">07</span><span class="e-p">dốc lòng, dốc sức</span>
+        <span class="e-m">온 마음과 힘을 다하다</span>
+        <span class="e-ex">Nhân dân tin khi thấy cán bộ giữ lời hứa, những việc làm chưa đúng được sửa chữa, thấy Đảng viên dốc lòng, dốc sức vì dân.</span>
+      </li>
+      <li>
+        <span class="v-n">08</span><span class="e-p">quy tụ sức mạnh toàn dân</span>
+        <span class="e-m">전 국민의 힘을 결집하다</span>
+        <span class="e-ex">Tầm nhìn của Đảng thể hiện ở việc sớm nhận ra yêu cầu phát triển, chọn đúng việc cần làm trước và quy tụ sức mạnh toàn dân để thực hiện đến cùng.</span>
+      </li>
+      <li>
+        <span class="v-n">09</span><span class="e-p">né tránh giải quyết</span>
+        <span class="e-m">해결을 회피하다</span>
+        <span class="e-ex">Người đứng đầu mỗi cấp, mỗi ngành chịu trách nhiệm trước Đảng và Nhân dân về quyết định của mình và cả những cơ hội phát triển bị bỏ lỡ do chậm trễ, né tránh giải quyết việc thuộc thẩm quyền.</span>
+      </li>
+      <li>
+        <span class="v-n">10</span><span class="e-p">phát huy ngoại lực để bồi đắp nội lực</span>
+        <span class="e-m">외부 역량을 활용해 내부 역량을 키우다</span>
+        <span class="e-ex">Đó là cách phát huy ngoại lực để bồi đắp nội lực, tăng cường khả năng tự chủ của đất nước.</span>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>자동 생성 · 매일 07:40</span>
+    <a href="https://vneconomy.vn/noi-luc-viet-nam-trong-nam-tang-toc-2027.htm" target="_blank" rel="noopener">VnEconomy 원문 보기 →</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('mask');
+  var KEY = 'tieudiem-mask';
+  function apply(on){
+    document.body.classList.toggle('masked', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '뜻 보이기' : '뜻 가리기';
+  }
+  var saved = false;
+  try { saved = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', function(){
+    var on = !document.body.classList.contains('masked');
+    apply(on);
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
